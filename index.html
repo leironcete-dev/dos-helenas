@@ -91,10 +91,20 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 
 /* autores */
 .authors{background:var(--pale)}
-.agrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3.5vw,48px)}
+.agrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.5vw,48px)}
 .author{background:var(--paper);border-radius:10px;border:1px solid var(--line);padding:clamp(22px,2.8vw,36px)}
 .ahead{display:flex;gap:16px;align-items:center;margin-bottom:16px}
 .mono{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:600 26px/1 "Cormorant Garamond",serif;color:#fff}
+.photo{object-fit:cover;border:2px solid var(--line)}
+.m-jk{background:radial-gradient(circle at 35% 30%,#2E8B57,#0A0A0A)}
+.feature{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:clamp(22px,3vw,40px);display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:center}
+.fcover img{display:block;width:100%;height:auto;border-radius:3px 6px 6px 3px;box-shadow:0 24px 40px -16px rgba(10,20,50,.6)}
+.feature h3{font-size:clamp(32px,4vw,46px);margin:2px 0 4px}
+.feature .blurb{margin:0 0 14px;max-width:62ch}
+.lead2{font:italic 500 22px/1.35 "Cormorant Garamond",Georgia,serif;color:var(--deep)}
+.buy{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;margin-top:20px;border-radius:999px;background:var(--blue);color:var(--paper);text-decoration:none;font-weight:600}
+.buy:hover{filter:brightness(1.08)}
+@media(max-width:700px){.feature{grid-template-columns:minmax(0,1fr)}.fcover{width:min(70%,260px);margin:0 auto}}
 .m-vn{background:radial-gradient(circle at 35% 30%,#6b1220,#14060a)}
 .m-da{background:radial-gradient(circle at 35% 30%,#7a5634,#3b2a17)}
 .author h3{font-size:30px}
@@ -117,7 +127,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
 footer p{margin:0;font-size:14px}
 footer a{color:#fff}
 
-@media(max-width:900px){.books,.agrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1100px){.agrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:900px){.books,.agrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.hero .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}.hero .wrap{text-align:center}.hero p.lead,.hero p.small{margin-inline:auto}.cameo{width:min(78%,320px)}.btn.ghost{margin-left:0}.ctas{display:flex;flex-direction:column;align-items:center;gap:10px}}
 @media(max-width:520px){.nav{gap:0 12px}.nav a{font-size:14px}.brand span{display:none}}
 </style>
@@ -128,7 +138,8 @@ footer a{color:#fff}
   <div class="wrap">
     <a class="brand" href="#inicio"><span class="ci mini" aria-hidden="true"></span><span>Dos Helenas</span></a>
     <nav class="nav" aria-label="Secciones">
-      <a href="#catalogo">Catálogo</a>
+      <a href="#novedades">Novedades</a>
+      <a href="#catalogo">Próximamente</a>
       <a href="#autores">Autores</a>
       <a href="#sello">El sello</a>
     </nav>
@@ -144,10 +155,32 @@ footer a{color:#fff}
       <p class="lead">Novelas de género para leer con el pulso acelerado o con una sonrisa cervantina.</p>
       <p class="small">Somos una editorial independiente que publica en español. Nuestros autores son autores virtuales: firmas propias del sello, cada una con su voz, su estética y su género.</p>
       <div class="ctas">
-        <a class="btn" href="#catalogo">Ver el catálogo</a>
+        <a class="btn" href="#novedades">Ver el catálogo</a>
         <a class="btn ghost" href="#autores">Conocer a los autores</a>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="band" id="novedades">
+  <div class="wrap">
+    <div class="head">
+      <h2>Ya a la venta</h2>
+      <p>Disponible en Amazon en ebook y tapa blanda.</p>
+    </div>
+    <article class="feature">
+      <a class="fcover" href="https://www.amazon.es/dp/B0HT92RZKM" rel="noopener"><img src="guerra-del-silicio.jpg" alt="Portada de La guerra del silicio, de Jaxen Kross" width="480" height="715" loading="lazy"></a>
+      <div>
+        <p class="meta">Tecno-thriller militar · Trilogía del Silicio, libro 1</p>
+        <h3>La guerra del silicio</h3>
+        <p class="by">Jaxen Kross</p>
+        <p class="blurb lead2">La guerra no empezó con un disparo. Empezó con un mineral.</p>
+        <p class="blurb">Cuando las tierras raras se convierten en el recurso más codiciado del planeta, Washington, Moscú y Pekín dejan de negociar. Las minas del Congo arden, los satélites caen y los mercados se desploman en minutos. Julian Vane, asesor de Seguridad Nacional, intenta frenar una escalada que ya nadie controla, mientras en la selva el capitán Marcus Thorne aprende que un solo error de cálculo puede costar ciudades enteras.</p>
+        <p class="blurb">Tres potencias. Un solo recurso. Una guerra decidida a la velocidad de las máquinas.</p>
+        <ul class="tags"><li>Geopolítica</li><li>Tierras raras</li><li>Acción militar</li><li>Thriller técnico</li></ul>
+        <a class="buy" href="https://www.amazon.es/dp/B0HT92RZKM" rel="noopener">Comprar en Amazon</a>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -194,6 +227,13 @@ footer a{color:#fff}
     <div class="agrid">
 
       <article class="author">
+        <div class="ahead"><img class="mono photo" src="jaxen-kross.jpg" alt="Retrato de Jaxen Kross" width="64" height="64"><div><h3>Jaxen Kross</h3><p class="ai">Autor virtual</p></div></div>
+        <p>Jaxen Kross escribe donde chocan la geopolítica y la tecnología de vanguardia. Sus novelas tienen la frialdad de un informe clasificado: precisión técnica, traición política y guerras que se deciden en segundos.</p>
+        <p><b>Escribe:</b> tecno-thriller militar. <b>Publicado:</b> <a href="#novedades">La guerra del silicio</a>.</p>
+        <blockquote>“Me interesa el punto exacto donde el fallo de un software se convierte en una tragedia humana a escala global.”<cite>Jaxen Kross, en entrevista con el sello</cite></blockquote>
+      </article>
+
+      <article class="author">
         <div class="ahead"><div class="mono m-vn" aria-hidden="true">VN</div><div><h3>Valeria Nox</h3><p class="ai">Autora virtual</p></div></div>
         <p>Valeria Nox explora las sombras del corazón humano. Habita entre el lujo y el caos, y escribe historias donde el amor no es un refugio sino un campo de batalla: tensiones eléctricas, secretos inconfesables y deseos que se pagan caros.</p>
         <p><b>Escribe:</b> dark romance y romance paranormal.</p>
@@ -223,7 +263,7 @@ footer a{color:#fff}
       <ul class="points">
         <li><b>Autores virtuales</b>Cada firma es un personaje creado por el sello, con biografía, voz y estilo propios.</li>
         <li><b>Oficio editorial</b>Cada novela se planifica, se revisa capítulo a capítulo y se corrige antes de publicarse.</li>
-        <li><b>Géneros con carácter</b>Romance oscuro, aventura clásica y lo que venga: cada autor tiene su territorio.</li>
+        <li><b>Géneros con carácter</b>Tecno-thriller, romance oscuro, aventura clásica y lo que venga: cada autor tiene su territorio.</li>
       </ul>
     </div>
   </div>
