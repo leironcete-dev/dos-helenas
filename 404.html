@@ -13,6 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dos Helenas">
 <meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="Página no encontrada · Dos Helenas">
 <meta property="og:description" content="Esta dirección no corresponde a ninguna página de Dos Helenas.">
 <meta property="og:image" content="https://doshelenas.com/og.jpg">
@@ -32,16 +33,29 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="/"><span class="ci mini" aria-hidden="true"></span><span>Dos Helenas</span></a>
-    <nav class="nav" aria-label="Secciones">
-      <a href="/#novedades">Novedades</a>
-      <a href="/#catalogo">Próximamente</a>
-      <a href="/#autores">Autores</a>
-      <a href="/#sello">El sello</a>
-    </nav>
+    <div class="bar">
+      <nav class="nav" id="nav-es" aria-label="Secciones">
+        <a href="/#novedades">Novedades</a>
+        <a href="/#catalogo">Próximamente</a>
+        <a href="/#autores">Autores</a>
+        <a href="/#sello">El sello</a>
+      </nav>
+      <nav class="nav" id="nav-en" lang="en" aria-label="Sections" hidden>
+        <a href="/en/#novedades">New titles</a>
+        <a href="/en/#catalogo">Forthcoming</a>
+        <a href="/en/#autores">Authors</a>
+        <a href="/en/#sello">The imprint</a>
+      </nav>
+      <nav class="lang" aria-label="Idioma">
+        <a href="/" hreflang="es" lang="es" aria-label="Español">ES</a>
+        <span class="langsep" aria-hidden="true">/</span>
+        <a href="/en/" hreflang="en" lang="en" aria-label="English">EN</a>
+      </nav>
+    </div>
   </div>
 </header>
 <main>
-<section class="band">
+<section class="band" id="err-es" lang="es">
   <div class="wrap">
     <p class="meta">Error 404</p>
     <h1 class="titulo2">Página no encontrada</h1>
@@ -53,12 +67,54 @@
     </p>
   </div>
 </section>
+<section class="band" id="err-en" lang="en">
+  <div class="wrap">
+    <p class="meta">Error 404</p>
+    <h1 class="titulo2">Page not found</h1>
+    <p>This address does not match any page at Dos Helenas.</p>
+    <p class="compras">
+      <a class="buy" href="/en/">Go to the home page</a>
+      <a class="buy alt" href="/en/books/">See the books</a>
+      <a class="buy alt" href="/en/authors/">See the authors</a>
+    </p>
+  </div>
+</section>
 </main>
 <footer>
   <div class="wrap">
     <p>© 2026 Dos Helenas · Editorial · <a href="/">doshelenas.com</a></p>
-    <p>Narrativa de género en español.</p>
+    <p lang="es" id="foot-es">Narrativa de género en español.</p>
+    <p lang="en" id="foot-en">Genre fiction in Spanish.</p>
   </div>
 </footer>
+<script>
+(function () {
+  var path = location.pathname;
+  var en = path === "/en" || path.indexOf("/en/") === 0;
+  var esBlock = document.getElementById("err-es");
+  var enBlock = document.getElementById("err-en");
+  var navEs = document.getElementById("nav-es");
+  var navEn = document.getElementById("nav-en");
+  var brand = document.querySelector(".brand");
+  if (en) {
+    document.documentElement.lang = "en";
+    document.title = "Page not found · Dos Helenas";
+    var desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.setAttribute("content", "This address does not match any page at Dos Helenas.");
+    if (esBlock) esBlock.hidden = true;
+    if (navEs) navEs.hidden = true;
+    if (navEn) navEn.hidden = false;
+    if (brand) brand.setAttribute("href", "/en/");
+    var langNav = document.querySelector(".lang");
+    if (langNav) langNav.setAttribute("aria-label", "Language");
+    var footEs = document.getElementById("foot-es");
+    if (footEs) footEs.hidden = true;
+  } else if (enBlock) {
+    enBlock.hidden = true;
+    var footEn = document.getElementById("foot-en");
+    if (footEn) footEn.hidden = true;
+  }
+})();
+</script>
 </body>
 </html>
