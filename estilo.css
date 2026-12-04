@@ -87,10 +87,16 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 .lead2{font:italic 500 22px/1.35 "Cormorant Garamond",Georgia,serif;color:var(--deep)}
 .buy{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;margin-top:20px;border-radius:999px;background:var(--blue);color:var(--paper);text-decoration:none;font-weight:600}
 .buy:hover{filter:brightness(1.08)}
+.buy.alt{background:transparent;color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}
+.buy.alt:hover{filter:none;background:var(--pale)}
+.mas{display:inline-flex;align-items:center;min-height:48px;margin:20px 0 0 14px;color:var(--blue);font-weight:600}
+.compras{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-top:20px}
+.compras .buy,.compras .mas{margin:0}
+.head h1{font-size:clamp(34px,4.4vw,50px)}
+.author h2,.author h3{font-size:30px}
 @media(max-width:700px){.feature{grid-template-columns:minmax(0,1fr)}.fcover{width:min(70%,260px);margin:0 auto}}
 .m-vn{background:radial-gradient(circle at 35% 30%,#6b1220,#14060a)}
 .m-da{background:radial-gradient(circle at 35% 30%,#7a5634,#3b2a17)}
-.author h3{font-size:30px}
 .ai{font-size:13px;color:var(--soft);margin:4px 0 0}
 .author p{margin:0 0 14px}
 .author blockquote{margin:18px 0 0;padding:14px 18px;border-left:2px solid var(--blue);font:italic 500 19px/1.4 "Cormorant Garamond",serif;color:var(--deep);background:var(--bg);border-radius:0 8px 8px 0}
