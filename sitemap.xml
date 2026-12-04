@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url>
-    <loc>https://doshelenas.com/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <image:image><image:loc>https://doshelenas.com/guerra-del-silicio.jpg</image:loc></image:image>
-    <image:image><image:loc>https://doshelenas.com/quijote-en-el-tiempo.jpg</image:loc></image:image>
-    <image:image><image:loc>https://doshelenas.com/og.jpg</image:loc></image:image>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://doshelenas.com/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://doshelenas.com/libros/la-guerra-del-silicio/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://doshelenas.com/libros/el-quijote-en-el-tiempo-i/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://doshelenas.com/libros/el-alfa-que-me-condeno/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://doshelenas.com/autores/jaxen-kross/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://doshelenas.com/autores/valeria-nox/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://doshelenas.com/autores/don-alvaro-de-mendoza/</loc><lastmod>2026-12-04</lastmod></url>
 </urlset>
