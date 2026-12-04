@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dos Helenas · A publisher of genre fiction in Spanish</title>
+<meta name="description" content="Dos Helenas is an independent publisher of genre fiction in Spanish: techno-thrillers, Cervantine novels, and paranormal romance. Books on Amazon.">
+<link rel="canonical" href="https://doshelenas.com/en/">
+<link rel="alternate" hreflang="es" href="https://doshelenas.com/">
+<link rel="alternate" hreflang="en" href="https://doshelenas.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://doshelenas.com/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#3D5E9C">
+<script>
+if (location.pathname === "/en/index.html") location.replace("/en/" + location.search + location.hash);
+</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dos Helenas">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:url" content="https://doshelenas.com/en/">
+<meta property="og:title" content="Dos Helenas · A publisher of genre fiction in Spanish">
+<meta property="og:description" content="Dos Helenas is an independent publisher of genre fiction in Spanish: techno-thrillers, Cervantine novels, and paranormal romance. Books on Amazon.">
+<meta property="og:image" content="https://doshelenas.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Dos Helenas seal beside the covers of La guerra del silicio and El Quijote en el tiempo I">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dos Helenas · A publisher of genre fiction in Spanish">
+<meta name="twitter:description" content="Dos Helenas is an independent publisher of genre fiction in Spanish: techno-thrillers, Cervantine novels, and paranormal romance. Books on Amazon.">
+<meta name="twitter:image" content="https://doshelenas.com/og.jpg">
+<meta name="twitter:image:alt" content="The Dos Helenas seal beside the covers of La guerra del silicio and El Quijote en el tiempo I">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Libre+Franklin:wght@400;500;600&family=Playfair+Display:wght@700&family=EB+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: formal y elegante, como el catálogo impreso de una casa editorial antigua; mucho aire.
+IDEA: una placa de porcelana tipo camafeo azul y blanco, el mismo oficio del logo de las dos Helenas.
+PICTURE: el camafeo del sello, grande, sobre un campo azul porcelana con orla fina; los libros como objetos con lomo y sombra.
+COLOUR and TYPE: azul porcelana dominante, blanco loza de apoyo, granate como único acento; Cormorant Garamond para títulos, Libre Franklin para texto.
+LAYOUT: cabecera centrada como una placa, catálogo en dos libros grandes, autores en dos columnas, nota sobre el sello y pie.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#FBFCFE,#0E1830);
+--paper:light-dark(#FFFFFF,#14213F);
+--blue:light-dark(#2F4F8F,#9DB6E4);
+--deep:light-dark(#1A2E5C,#DDE6F7);
+--field:light-dark(#3D5E9C,#1C3163);
+--pale:light-dark(#E6ECF6,#1A2A50);
+--ink:light-dark(#1B2236,#E7ECF6);
+--soft:light-dark(#4F5B75,#AEB9D2);
+--line:light-dark(#C9D4E8,#2C3F6E);
+--accent:light-dark(#8A2438,#E58A9C)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;color:var(--deep);line-height:1.05;text-wrap:balance;margin:0}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+
+/* cabecera */
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--deep);font:600 22px/1 "Cormorant Garamond",serif}
+.ci{display:block;background:url("/cameo.jpg") center/contain no-repeat}
+.ci.mini{width:34px;height:34px;border-radius:50%;background-color:#fff;border:1px solid var(--line)}
+.nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+.nav a{text-decoration:none;color:var(--soft);font-size:15px;padding:10px 2px;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{color:var(--deep)}
+
+/* placa principal */
+.hero{background:var(--field);color:#fff;padding:clamp(36px,6vw,80px) max(5vw,16px);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:clamp(10px,1.6vw,22px);border:1px solid rgba(255,255,255,.45);border-radius:6px;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:clamp(16px,2.2vw,30px);border:1px solid rgba(255,255,255,.2);border-radius:4px;pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,72px);align-items:center;position:relative}
+.cameo{justify-self:center;width:min(100%,440px);aspect-ratio:1;border-radius:50%;background:#fff;padding:7%;box-shadow:0 0 0 10px rgba(255,255,255,.12),0 30px 60px -20px rgba(0,0,0,.55);display:grid;place-items:center}
+.cameo{overflow:hidden}.ci.big{width:100%;aspect-ratio:1;animation:rise 1.4s ease-out both}
+@keyframes rise{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ci.big{animation:none}html{scroll-behavior:auto}}
+.hero h1{color:#fff;font-size:clamp(46px,7vw,84px);font-weight:600;letter-spacing:.01em}
+.hero p.lead{font:italic 500 clamp(21px,2.3vw,27px)/1.35 "Cormorant Garamond",serif;margin:18px 0 26px;color:#EEF2FA;max-width:30ch}
+.hero p.small{color:#D6DFF0;max-width:52ch;margin:0 0 28px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:#fff;color:#1A2E5C;text-decoration:none;font-weight:600;font-size:15px}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);margin-left:10px}
+.btn:hover{filter:brightness(.95)}
+
+/* catálogo */
+.head{max-width:62ch;margin-bottom:clamp(28px,4vw,48px)}
+.head h2{font-size:clamp(34px,4.4vw,50px)}
+.head p{color:var(--soft);margin:12px 0 0}
+.books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3.5vw,48px)}
+.book{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:10px;padding:clamp(22px,2.8vw,36px)}
+.cover{aspect-ratio:2/3;border-radius:3px 6px 6px 3px;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:16% 12% 12%;box-shadow:inset 7px 0 0 rgba(0,0,0,.28),inset 9px 0 0 rgba(255,255,255,.12),0 18px 30px -12px rgba(10,20,50,.55);text-align:center}
+.cover .ct{font-size:clamp(18px,2vw,22px);line-height:1.08}
+.cover .ca{font-size:11.5px;letter-spacing:.06em}
+.cover .orn{width:40%;height:1px;margin:0 auto;background:currentColor;opacity:.6}
+.c-alfa{background:radial-gradient(120% 70% at 50% 20%,#5A0A14 0%,#1C0507 55%,#070707 100%);color:#D9D9DD}
+.c-alfa .ct{font-family:"Playfair Display",serif}
+.c-alfa .moon{width:46%;aspect-ratio:1;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 35% 35%,#E9E7EE,#9A98A6 60%,#5d5b67);box-shadow:0 0 28px rgba(220,60,80,.45)}
+.c-quijote{background:linear-gradient(160deg,#6B4C2E,#4B3621 55%,#33240f);color:#F5EBCF}
+.c-quijote .ct{font-family:"EB Garamond",serif;font-style:italic}
+.c-quijote .seal{width:34%;aspect-ratio:1;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 40% 35%,#B32020,#7A0C0C 70%);box-shadow:0 3px 6px rgba(0,0,0,.4);display:grid;place-items:center;color:#F1C9C2;font:italic 500 22px/1 "EB Garamond",serif}
+.meta{font-size:14px;color:var(--soft);margin:0 0 6px}
+.book h3{font-size:clamp(28px,3vw,36px);margin:2px 0 4px}
+.by{margin:0 0 14px;color:var(--blue);font-weight:500}
+.book p.blurb{margin:0 0 16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.tags li{font-size:13px;padding:5px 11px;border-radius:999px;background:var(--pale);color:var(--deep)}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:14px;color:var(--accent);font-weight:600}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+
+/* autores */
+.authors{background:var(--pale)}
+.agrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.5vw,48px)}
+.author{background:var(--paper);border-radius:10px;border:1px solid var(--line);padding:clamp(22px,2.8vw,36px)}
+.ahead{display:flex;gap:16px;align-items:center;margin-bottom:16px}
+.mono{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:600 26px/1 "Cormorant Garamond",serif;color:#fff}
+.photo{object-fit:cover;border:2px solid var(--line)}
+.hl{color:inherit;text-decoration:none}.hl:hover{text-decoration:underline}
+.mas{display:inline-flex;align-items:center;min-height:48px;margin:20px 0 0 14px;color:var(--blue);font-weight:600}
+.m-jk{background:radial-gradient(circle at 35% 30%,#2E8B57,#0A0A0A)}
+.feature+.feature{margin-top:clamp(24px,3.5vw,48px)}
+.books>.book:only-child{grid-column:1/-1;max-width:760px}
+.feature{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:clamp(22px,3vw,40px);display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:center}
+.fcover img{display:block;width:100%;height:auto;border-radius:3px 6px 6px 3px;box-shadow:0 24px 40px -16px rgba(10,20,50,.6)}
+.feature h3{font-size:clamp(32px,4vw,46px);margin:2px 0 4px}
+.feature .blurb{margin:0 0 14px;max-width:62ch}
+.lead2{font:italic 500 22px/1.35 "Cormorant Garamond",Georgia,serif;color:var(--deep)}
+.buy{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;margin-top:20px;border-radius:999px;background:var(--blue);color:var(--paper);text-decoration:none;font-weight:600}
+.buy:hover{filter:brightness(1.08)}
+.buy.alt{background:transparent;color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}
+.buy.alt:hover{filter:none;background:var(--pale)}
+.compras{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-top:20px}
+.compras .buy,.compras .mas{margin:0}
+@media(max-width:700px){.feature{grid-template-columns:minmax(0,1fr)}.fcover{width:min(70%,260px);margin:0 auto}}
+.m-vn{background:radial-gradient(circle at 35% 30%,#6b1220,#14060a)}
+.m-da{background:radial-gradient(circle at 35% 30%,#7a5634,#3b2a17)}
+.author h3{font-size:30px}
+.ai{font-size:13px;color:var(--soft);margin:4px 0 0}
+.author p{margin:0 0 14px}
+.author blockquote{margin:18px 0 0;padding:14px 18px;border-left:2px solid var(--blue);font:italic 500 19px/1.4 "Cormorant Garamond",serif;color:var(--deep);background:var(--bg);border-radius:0 8px 8px 0}
+.author blockquote cite{display:block;margin-top:8px;font:13px/1.4 "Libre Franklin",sans-serif;color:var(--soft);font-style:normal}
+
+/* sello */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:start}
+.sellologo{width:min(100%,300px);margin-top:24px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:22px 22px 16px;text-align:center}.sellologo .ci{width:100%;aspect-ratio:1}.sn{display:block;margin-top:6px;font:600 30px/1 "Cormorant Garamond",Georgia,serif;color:#1A2E5C}
+.about h2{font-size:clamp(34px,4.4vw,50px)}
+.about p{margin:0 0 16px;max-width:64ch}
+.points{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:14px}
+.points li{padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.points b{display:block;font:600 21px/1.2 "Cormorant Garamond",serif;color:var(--deep);margin-bottom:4px}
+
+.bar{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:2px 18px}
+.lang{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;letter-spacing:.08em;white-space:nowrap}
+.lang a,.lang [aria-current]{text-decoration:none;color:var(--soft);padding:10px 1px;min-height:44px;display:inline-flex;align-items:center}
+.lang a:hover,.lang [aria-current]{color:var(--deep)}
+.langsep{color:var(--line);font-weight:400}
+footer{background:var(--field);color:#E3E9F5;padding:36px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+footer p{margin:0;font-size:14px}
+footer a{color:#fff}
+
+@media(max-width:1100px){.agrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:900px){.books,.agrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.hero .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}.hero .wrap{text-align:center}.hero p.lead,.hero p.small{margin-inline:auto}.cameo{width:min(78%,320px)}.btn.ghost{margin-left:0}.ctas{display:flex;flex-direction:column;align-items:center;gap:10px}}
+@media(max-width:520px){.nav{gap:0 12px}.nav a{font-size:14px}.brand span{display:none}.bar{gap:0 8px}.lang{letter-spacing:.04em}}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://doshelenas.com/#editorial",
+   "name": "Dos Helenas",
+   "alternateName": "Editorial Dos Helenas",
+   "url": "https://doshelenas.com/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://doshelenas.com/logo-dos-helenas.jpg"
+   },
+   "image": "https://doshelenas.com/og.jpg",
+   "description": "An independent publisher of genre fiction in Spanish.",
+   "sameAs": [
+    "https://www.tiktok.com/@dos.helenas"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://doshelenas.com/en/#website",
+   "url": "https://doshelenas.com/en/",
+   "name": "Dos Helenas",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://doshelenas.com/#editorial"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://doshelenas.com/en/#jaxen-kross",
+   "name": "Jaxen Kross",
+   "image": "https://doshelenas.com/jaxen-kross.jpg",
+   "jobTitle": "Virtual author",
+   "description": "Author of military techno-thrillers.",
+   "sameAs": [
+    "https://www.tiktok.com/@jaxenkross"
+   ],
+   "url": "https://doshelenas.com/en/authors/jaxen-kross/"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://doshelenas.com/en/#don-alvaro-de-mendoza",
+   "name": "Don Álvaro de Mendoza",
+   "image": "https://doshelenas.com/don-alvaro-de-mendoza.jpg",
+   "jobTitle": "Virtual author",
+   "description": "Author of Cervantine fiction, satire, and adventure.",
+   "url": "https://doshelenas.com/en/authors/don-alvaro-de-mendoza/"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://doshelenas.com/en/#valeria-nox",
+   "name": "Valeria Nox",
+   "image": "https://doshelenas.com/valeria-nox.jpg",
+   "jobTitle": "Virtual author",
+   "description": "Author of dark romance and paranormal romance.",
+   "url": "https://doshelenas.com/en/authors/valeria-nox/"
+  },
+  {
+   "@type": "Book",
+   "@id": "https://doshelenas.com/en/#la-guerra-del-silicio",
+   "name": "La guerra del silicio",
+   "author": {
+    "@id": "https://doshelenas.com/en/#jaxen-kross"
+   },
+   "publisher": {
+    "@id": "https://doshelenas.com/#editorial"
+   },
+   "inLanguage": "es",
+   "isbn": "979-8146467825",
+   "numberOfPages": 294,
+   "genre": [
+    "Techno-thriller",
+    "Military thriller"
+   ],
+   "image": "https://doshelenas.com/guerra-del-silicio.jpg",
+   "isPartOf": {
+    "@type": "BookSeries",
+    "name": "Trilogía del Silicio"
+   },
+   "position": 1,
+   "description": "When rare earths become the most coveted resource on the planet, Washington, Moscow, and Beijing stop negotiating.",
+   "url": "https://doshelenas.com/en/books/la-guerra-del-silicio/",
+   "sameAs": [
+    "https://www.amazon.com/dp/B0HT92RZKM",
+    "https://www.amazon.com/dp/B0HJ2WDL73",
+    "https://www.goodreads.com/book/show/267814163-la-guerra-del-silicio"
+   ],
+   "workExample": [
+    {
+     "@type": "Book",
+     "bookFormat": "https://schema.org/Paperback",
+     "isbn": "979-8146467825",
+     "numberOfPages": 294,
+     "inLanguage": "es",
+     "url": "https://www.amazon.com/dp/B0HT92RZKM",
+     "offers": {
+      "@type": "Offer",
+      "url": "https://www.amazon.com/dp/B0HT92RZKM",
+      "availability": "https://schema.org/InStock"
+     }
+    },
+    {
+     "@type": "Book",
+     "bookFormat": "https://schema.org/EBook",
+     "inLanguage": "es",
+     "url": "https://www.amazon.com/dp/B0HJ2WDL73",
+     "offers": {
+      "@type": "Offer",
+      "url": "https://www.amazon.com/dp/B0HJ2WDL73",
+      "availability": "https://schema.org/InStock"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "Book",
+   "@id": "https://doshelenas.com/en/#el-quijote-en-el-tiempo-i",
+   "name": "El Quijote en el tiempo I",
+   "alternativeHeadline": "Los folios perdidos de Cide Hamete Benengeli",
+   "author": {
+    "@id": "https://doshelenas.com/en/#don-alvaro-de-mendoza"
+   },
+   "publisher": {
+    "@id": "https://doshelenas.com/#editorial"
+   },
+   "inLanguage": "es",
+   "isbn": "979-8148453253",
+   "numberOfPages": 248,
+   "datePublished": "2026-12-03",
+   "genre": [
+    "Cervantine novel",
+    "Adventure",
+    "Satire"
+   ],
+   "image": "https://doshelenas.com/quijote-en-el-tiempo.jpg",
+   "isPartOf": {
+    "@type": "BookSeries",
+    "name": "El Quijote en el tiempo"
+   },
+   "position": 1,
+   "description": "A lost manuscript of Cide Hamete Benengeli draws Don Quixote and Sancho into an impossible journey through the folds of time.",
+   "url": "https://doshelenas.com/en/books/el-quijote-en-el-tiempo-i/",
+   "sameAs": [
+    "https://www.amazon.com/dp/B0HTRBVSYM",
+    "https://www.amazon.com/dp/B0HTRCFZVB",
+    "https://www.goodreads.com/book/show/268190856-el-quijote-en-el-tiempo-i"
+   ],
+   "workExample": [
+    {
+     "@type": "Book",
+     "bookFormat": "https://schema.org/Paperback",
+     "isbn": "979-8148453253",
+     "numberOfPages": 248,
+     "datePublished": "2026-12-03",
+     "inLanguage": "es",
+     "url": "https://www.amazon.com/dp/B0HTRBVSYM",
+     "offers": {
+      "@type": "Offer",
+      "url": "https://www.amazon.com/dp/B0HTRBVSYM",
+      "availability": "https://schema.org/InStock"
+     }
+    },
+    {
+     "@type": "Book",
+     "bookFormat": "https://schema.org/EBook",
+     "inLanguage": "es",
+     "url": "https://www.amazon.com/dp/B0HTRCFZVB",
+     "offers": {
+      "@type": "Offer",
+      "url": "https://www.amazon.com/dp/B0HTRCFZVB",
+      "availability": "https://schema.org/InStock"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "Book",
+   "@id": "https://doshelenas.com/en/#el-alfa-que-me-condeno",
+   "name": "El Alfa que me condenó",
+   "author": {
+    "@id": "https://doshelenas.com/en/#valeria-nox"
+   },
+   "publisher": {
+    "@id": "https://doshelenas.com/#editorial"
+   },
+   "inLanguage": "es",
+   "genre": [
+    "Paranormal romance",
+    "Dark romance"
+   ],
+   "isPartOf": {
+    "@type": "BookSeries",
+    "name": "Crónicas de la Sangre Luna"
+   },
+   "position": 1,
+   "url": "https://doshelenas.com/en/books/el-alfa-que-me-condeno/"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><span class="ci mini" aria-hidden="true"></span><span>Dos Helenas</span></a>
+    <div class="bar">
+      <nav class="nav" aria-label="Sections">
+        <a href="#novedades">New titles</a>
+        <a href="#catalogo">Forthcoming</a>
+        <a href="#autores">Authors</a>
+        <a href="#sello">The imprint</a>
+      </nav>
+      <nav class="lang" aria-label="Language">
+        <a href="/" hreflang="es" lang="es" aria-label="Español">ES</a>
+        <span class="langsep" aria-hidden="true">/</span>
+        <span lang="en" aria-current="page">EN</span>
+      </nav>
+    </div>
+  </div>
+</header>
+<main>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div class="cameo"><span class="ci big" role="img" aria-label="The Dos Helenas seal: two porcelain-blue cameo profiles, facing one another"></span></div>
+    <div>
+      <h1>Dos Helenas</h1>
+      <p class="lead">Genre novels to be read with a quickened pulse, or with a Cervantine smile.</p>
+      <p class="small">We are an independent house publishing in Spanish. Our authors are virtual authors: signatures of the imprint, each with a voice, an aesthetic, and a genre of its own.</p>
+      <div class="ctas">
+        <a class="btn" href="#novedades">Browse the books</a>
+        <a class="btn ghost" href="#autores">Meet the authors</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="novedades">
+  <div class="wrap">
+    <div class="head">
+      <h2>Available now</h2>
+      <p>On Amazon, in ebook and paperback. The books themselves are in Spanish.</p>
+    </div>
+    <article class="feature">
+      <a class="fcover" href="https://www.amazon.com/dp/B0HT92RZKM" rel="noopener"><img src="/guerra-del-silicio.jpg" alt="Cover of La guerra del silicio, by Jaxen Kross" width="480" height="715" loading="lazy"></a>
+      <div>
+        <p class="meta">Military techno-thriller · <span lang="es">Trilogía del Silicio</span>, Book 1 · In Spanish</p>
+        <h3><a class="hl" href="/en/books/la-guerra-del-silicio/" lang="es">La guerra del silicio</a></h3>
+        <p class="by">Jaxen Kross</p>
+        <p class="blurb lead2">The war did not begin with a shot. It began with a mineral.</p>
+        <p class="blurb">When rare earths become the most coveted resource on the planet, Washington, Moscow, and Beijing stop negotiating. The mines of the Congo burn, satellites fall, and markets collapse in minutes. Julian Vane, a national security adviser, tries to halt an escalation that no one controls anymore, while in the jungle Captain Marcus Thorne learns that a single miscalculation can cost entire cities.</p>
+        <p class="blurb">Three powers. One resource. A war decided at the speed of machines.</p>
+        <ul class="tags"><li>Geopolitics</li><li>Rare earths</li><li>Military action</li><li>Technical thriller</li></ul>
+        <p class="compras"><a class="buy" href="https://www.amazon.com/dp/B0HT92RZKM" rel="noopener">Paperback on Amazon</a><a class="buy alt" href="https://www.amazon.com/dp/B0HJ2WDL73" rel="noopener">Kindle on Amazon</a><a class="mas" href="/en/books/la-guerra-del-silicio/">See the book page</a></p>
+      </div>
+    </article>
+
+    <article class="feature">
+      <a class="fcover" href="https://www.amazon.com/dp/B0HTRBVSYM" rel="noopener"><img src="/quijote-en-el-tiempo.jpg" alt="Cover of El Quijote en el tiempo I, by Don Álvaro de Mendoza" width="480" height="720" loading="lazy"></a>
+      <div>
+        <p class="meta">Cervantine novel · <span lang="es">El Quijote en el tiempo</span>, Book 1 · In Spanish</p>
+        <h3><a class="hl" href="/en/books/el-quijote-en-el-tiempo-i/" lang="es">El Quijote en el tiempo I</a></h3>
+        <p class="by">Don Álvaro de Mendoza</p>
+        <p class="blurb lead2">There are secrets that time refuses to bury.</p>
+        <p class="blurb">A lost manuscript of Cide Hamete Benengeli comes out of the shadows and carries Don Quixote and Sancho on an impossible journey through the folds of time: windmills that become machines, alleyways in Toledo that open onto other ages, and the Cave of Montesinos as a door into the unknown.</p>
+        <p class="blurb">Idealism and madness set against a reality that comes undone, told in the language of Cervantes.</p>
+        <ul class="tags"><li>Found manuscript</li><li>Golden Age</li><li>Time travel</li><li>Humor and irony</li></ul>
+        <p class="compras"><a class="buy" href="https://www.amazon.com/dp/B0HTRBVSYM" rel="noopener">Paperback on Amazon</a><a class="buy alt" href="https://www.amazon.com/dp/B0HTRCFZVB" rel="noopener">Kindle on Amazon</a><a class="mas" href="/en/books/el-quijote-en-el-tiempo-i/">See the book page</a></p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="catalogo">
+  <div class="wrap">
+    <div class="head">
+      <h2>Forthcoming</h2>
+      <p>In preparation, the first book of its series. The publication date, and where to buy it, will be announced here.</p>
+    </div>
+    <div class="books">
+
+      <article class="book">
+        <div>
+          <p class="meta">Paranormal romance · <span lang="es">Crónicas de la Sangre Luna</span>, Book 1 · In Spanish</p>
+          <h3><a class="hl" href="/en/books/el-alfa-que-me-condeno/" lang="es">El Alfa que me condenó</a></h3>
+          <p class="by">Valeria Nox</p>
+          <p class="blurb">On the night that was meant to bind them forever, Kael, Alpha of the most powerful pack, rejects Elena in front of everyone. A sacred bond does not break without leaving wounds, and Elena leaves as an outcast, a secret locked inside her. But the laws of blood do not forget, and neither does an Alpha.</p>
+          <ul class="tags"><li>Rejected mates</li><li>Dominant alphas</li><li>Shapeshifters</li><li>Dark romance</li></ul>
+          <span class="status">In preparation</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="band authors" id="autores">
+  <div class="wrap">
+    <div class="head">
+      <h2>Our authors</h2>
+      <p>Each virtual author is born with a biography, a narrative voice, and rules of style. Behind every book is an editorial team that plans it, reads it through, and corrects it.</p>
+    </div>
+    <div class="agrid">
+
+      <article class="author">
+        <div class="ahead"><img class="mono photo" src="/jaxen-kross.jpg" alt="Portrait of Jaxen Kross" width="64" height="64"><div><h3><a class="hl" href="/en/authors/jaxen-kross/">Jaxen Kross</a></h3><p class="ai">Virtual author</p></div></div>
+        <p>Jaxen Kross writes where geopolitics collides with cutting-edge technology. His novels have the chill of a classified report: technical precision, political betrayal, and wars decided in seconds.</p>
+        <p><b>Writes:</b> military techno-thrillers. <b>Published:</b> <a href="/en/books/la-guerra-del-silicio/" lang="es">La guerra del silicio</a>.</p>
+        <blockquote>“What interests me is the exact point at which a software failure becomes a human tragedy on a global scale.”<cite>Jaxen Kross, in an interview with the house</cite></blockquote>
+      </article>
+
+      <article class="author">
+        <div class="ahead"><img class="mono photo" src="/valeria-nox.jpg" alt="Portrait of Valeria Nox" width="64" height="64"><div><h3><a class="hl" href="/en/authors/valeria-nox/">Valeria Nox</a></h3><p class="ai">Virtual author</p></div></div>
+        <p>Valeria Nox explores the shadowed side of the human heart. She lives between luxury and chaos, and writes stories in which love is not a refuge but a battlefield: live-wire tension, secrets that cannot be confessed, and desires that exact a price.</p>
+        <p><b>Writes:</b> dark romance and paranormal romance.</p>
+        <blockquote>“I do not write about couples who complete one another, but about souls that collide until they break.”<cite>Valeria Nox, in an interview with the house</cite></blockquote>
+      </article>
+
+      <article class="author">
+        <div class="ahead"><img class="mono photo" src="/don-alvaro-de-mendoza.jpg" alt="Portrait of Don Álvaro de Mendoza" width="64" height="64"><div><h3><a class="hl" href="/en/authors/don-alvaro-de-mendoza/">Don Álvaro de Mendoza</a></h3><p class="ai">Virtual author</p></div></div>
+        <p>Conceived as a seventeenth-century scholar who never existed, Don Álvaro presents himself as a former secretary at court and a chronicler of human misadventure. He writes with the irony and the nobility of the Golden Age, in long dialogues and philosophical digressions.</p>
+        <p><b>Writes:</b> Cervantine fiction, satire, and adventure. <b>Published:</b> <a href="/en/books/el-quijote-en-el-tiempo-i/" lang="es">El Quijote en el tiempo I</a>.</p>
+        <blockquote>“It is not imitation, but resonance. I immerse myself in the spirit of the Golden Age, when language was a dance of conceits and rhetoric.”<cite>Don Álvaro de Mendoza, in an interview with the house</cite></blockquote>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="band about" id="sello">
+  <div class="wrap">
+    <div>
+      <h2>The imprint</h2>
+      <div class="sellologo"><span class="ci" aria-hidden="true"></span><span class="sn">Dos Helenas</span></div>
+    </div>
+    <div>
+      <p>Dos Helenas was founded to publish genre literature on a simple idea: good stories, carefully edited, and honest about how they are made.</p>
+      <p>Every book goes through a full editorial process, from the planning of the plot to the final corrections. The signatures are virtual authors of the house, and each book says so.</p>
+      <ul class="points">
+        <li><b>Virtual authors</b>Each signature is a character created by the house, with a biography, a voice, and a style of its own.</li>
+        <li><b>Editorial craft</b>Each novel is planned, revised chapter by chapter, and corrected before it is published.</li>
+        <li><b>Genres with character</b>Techno-thriller, dark romance, classic adventure, and whatever comes next: each author has a territory.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>© 2026 Dos Helenas · Publisher</p>
+    <p><a href="https://www.tiktok.com/@dos.helenas" rel="noopener">Dos Helenas on TikTok</a> · <a href="https://www.tiktok.com/@jaxenkross" rel="noopener">Jaxen Kross on TikTok</a></p>
+    <p>Genre fiction in Spanish.</p>
+  </div>
+</footer>
+</body>
+</html>

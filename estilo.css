@@ -26,6 +26,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 .ci{display:block;background:url("/cameo.jpg") center/contain no-repeat}
 .ci.mini{width:34px;height:34px;border-radius:50%;background-color:#fff;border:1px solid var(--line)}
 .nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+.nav[hidden]{display:none}
 .nav a{text-decoration:none;color:var(--soft);font-size:15px;padding:10px 2px;min-height:44px;display:inline-flex;align-items:center}
 .nav a:hover{color:var(--deep)}
 
@@ -111,6 +112,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 .points li{padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
 .points b{display:block;font:600 21px/1.2 "Cormorant Garamond",serif;color:var(--deep);margin-bottom:4px}
 
+.bar{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:2px 18px}
+.lang{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;letter-spacing:.08em;white-space:nowrap}
+.lang a,.lang [aria-current]{text-decoration:none;color:var(--soft);padding:10px 1px;min-height:44px;display:inline-flex;align-items:center}
+.lang a:hover,.lang [aria-current]{color:var(--deep)}
+.langsep{color:var(--line);font-weight:400}
 footer{background:var(--field);color:#E3E9F5;padding:36px max(5vw,16px)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
 footer p{margin:0;font-size:14px}
@@ -118,4 +124,4 @@ footer a{color:#fff}
 
 @media(max-width:1100px){.agrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:900px){.books,.agrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.hero .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}.hero .wrap{text-align:center}.hero p.lead,.hero p.small{margin-inline:auto}.cameo{width:min(78%,320px)}.btn.ghost{margin-left:0}.ctas{display:flex;flex-direction:column;align-items:center;gap:10px}}
-@media(max-width:520px){.nav{gap:0 12px}.nav a{font-size:14px}.brand span{display:none}}
+@media(max-width:520px){.nav{gap:0 12px}.nav a{font-size:14px}.brand span{display:none}.bar{gap:0 8px}.lang{letter-spacing:.04em}}
