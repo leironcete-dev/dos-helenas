@@ -9,7 +9,7 @@
 .sinportada{aspect-ratio:2/3;border-radius:6px;background:var(--pale);display:grid;place-items:center;text-align:center;padding:20px;color:var(--deep);font:600 22px/1.2 "Cormorant Garamond",Georgia,serif;border:1px dashed var(--line)}
 .retrato{width:100%;max-width:320px;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;border:6px solid var(--paper);box-shadow:0 20px 40px -18px rgba(10,20,50,.55)}
 .citas blockquote{margin:16px 0 0;padding:14px 18px;border-left:2px solid var(--blue);font:italic 500 21px/1.4 "Cormorant Garamond",Georgia,serif;color:var(--deep);background:var(--paper);border-radius:0 8px 8px 0;max-width:62ch}
-.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px;align-items:start}
 .mini a{display:block;max-width:280px;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px}
 .mini img{display:block;width:100%;height:auto;border-radius:3px;margin-bottom:10px}
 .mini b{display:block;font:600 21px/1.15 "Cormorant Garamond",Georgia,serif;color:var(--deep)}
