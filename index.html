@@ -97,6 +97,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 .mono{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:600 26px/1 "Cormorant Garamond",serif;color:#fff}
 .photo{object-fit:cover;border:2px solid var(--line)}
 .m-jk{background:radial-gradient(circle at 35% 30%,#2E8B57,#0A0A0A)}
+.feature+.feature{margin-top:clamp(24px,3.5vw,48px)}
+.books>.book:only-child{grid-column:1/-1;max-width:760px}
 .feature{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:clamp(22px,3vw,40px);display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:center}
 .fcover img{display:block;width:100%;height:auto;border-radius:3px 6px 6px 3px;box-shadow:0 24px 40px -16px rgba(10,20,50,.6)}
 .feature h3{font-size:clamp(32px,4vw,46px);margin:2px 0 4px}
@@ -166,7 +168,7 @@ footer a{color:#fff}
   <div class="wrap">
     <div class="head">
       <h2>Ya a la venta</h2>
-      <p>Disponible en Amazon en ebook y tapa blanda.</p>
+      <p>Disponibles en Amazon en ebook y tapa blanda.</p>
     </div>
     <article class="feature">
       <a class="fcover" href="https://www.amazon.es/dp/B0HT92RZKM" rel="noopener"><img src="guerra-del-silicio.jpg" alt="Portada de La guerra del silicio, de Jaxen Kross" width="480" height="715" loading="lazy"></a>
@@ -181,6 +183,20 @@ footer a{color:#fff}
         <a class="buy" href="https://www.amazon.es/dp/B0HT92RZKM" rel="noopener">Comprar en Amazon</a>
       </div>
     </article>
+
+    <article class="feature">
+      <a class="fcover" href="https://www.amazon.es/dp/B0HTRBVSYM" rel="noopener"><img src="quijote-en-el-tiempo.jpg" alt="Portada de El Quijote en el tiempo I, de Don Álvaro de Mendoza" width="480" height="720" loading="lazy"></a>
+      <div>
+        <p class="meta">Novela cervantina · El Quijote en el tiempo, libro 1</p>
+        <h3>El Quijote en el tiempo I</h3>
+        <p class="by">Don Álvaro de Mendoza</p>
+        <p class="blurb lead2">Hay secretos que el tiempo se niega a enterrar.</p>
+        <p class="blurb">Un manuscrito perdido de Cide Hamete Benengeli sale de las sombras y arrastra a don Quijote y a Sancho a un viaje imposible por los pliegues del tiempo: molinos que se vuelven máquinas, callejones de Toledo que se abren a otras épocas y la Cueva de Montesinos como puerta hacia lo desconocido.</p>
+        <p class="blurb">Idealismo y locura frente a una realidad que se deshace, contados en la lengua de Cervantes.</p>
+        <ul class="tags"><li>Manuscrito encontrado</li><li>Siglo de Oro</li><li>Viaje en el tiempo</li><li>Humor e ironía</li></ul>
+        <a class="buy" href="https://www.amazon.es/dp/B0HTRBVSYM" rel="noopener">Comprar en Amazon</a>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -188,7 +204,7 @@ footer a{color:#fff}
   <div class="wrap">
     <div class="head">
       <h2>Próximamente</h2>
-      <p>Dos novelas en preparación, primeras entregas de sus series. Anunciaremos aquí las fechas de lanzamiento y dónde comprarlas.</p>
+      <p>En preparación, primera entrega de su serie. Anunciaremos aquí la fecha de lanzamiento y dónde comprarla.</p>
     </div>
     <div class="books">
 
@@ -199,17 +215,6 @@ footer a{color:#fff}
           <p class="by">Valeria Nox</p>
           <p class="blurb">En la noche que debía unirlos para siempre, Kael, el Alfa de la manada más poderosa, rechaza a Elena delante de todos. Un vínculo sagrado no se rompe sin dejar heridas, y Elena se marcha convertida en una paria, con un secreto que guarda bajo llave. Pero las leyes de la sangre no olvidan, y un Alfa tampoco.</p>
           <ul class="tags"><li>Pareja rechazada</li><li>Alfas dominantes</li><li>Cambiaformas</li><li>Dark romance</li></ul>
-          <span class="status">En preparación</span>
-        </div>
-      </article>
-
-      <article class="book">
-        <div>
-          <p class="meta">Novela cervantina · Sátira y aventura · El Quijote en el tiempo, libro 1</p>
-          <h3>El Quijote en el tiempo I</h3>
-          <p class="by">Don Álvaro de Mendoza</p>
-          <p class="blurb">Cuentan que Cide Hamete Benengeli dejó escritos más folios de los que llegaron a la imprenta. En ellos, don Quijote y Sancho recorren La Mancha, Toledo, Sevilla y los caminos reales en busca de un libro que quizá no exista, y se cruzan con pícaros, soldados y gentes de toda condición de la España del Siglo de Oro. Un homenaje a Cervantes escrito en su lengua.</p>
-          <ul class="tags"><li>Manuscrito encontrado</li><li>Siglo de Oro</li><li>Humor e ironía</li><li>Viaje por España</li></ul>
           <span class="status">En preparación</span>
         </div>
       </article>
@@ -243,7 +248,7 @@ footer a{color:#fff}
       <article class="author">
         <div class="ahead"><img class="mono photo" src="don-alvaro-de-mendoza.jpg" alt="Retrato de Don Álvaro de Mendoza" width="64" height="64"><div><h3>Don Álvaro de Mendoza</h3><p class="ai">Autor virtual</p></div></div>
         <p>Concebido como un erudito del siglo XVII que nunca existió, Don Álvaro se presenta como antiguo secretario de corte y cronista de las desventuras humanas. Escribe con la ironía y la nobleza del Siglo de Oro, entre diálogos largos y digresiones filosóficas.</p>
-        <p><b>Escribe:</b> novela cervantina, sátira y aventura.</p>
+        <p><b>Escribe:</b> novela cervantina, sátira y aventura. <b>Publicado:</b> <a href="#novedades">El Quijote en el tiempo I</a>.</p>
         <blockquote>“No es imitación, sino resonancia. Me sumerjo en el espíritu del Siglo de Oro, donde el lenguaje era un baile de conceptos y retórica.”<cite>Don Álvaro de Mendoza, en entrevista con el sello</cite></blockquote>
       </article>
 
