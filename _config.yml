@@ -1,8 +1,4 @@
-# GitHub Pages publica la rama main con Jekyll (origen: carpeta raíz).
-# El gabinete del propietario sube aquí las fotos de TikTok con commits
-# «gabinete: foto de TikTok (…)», dentro de media/. Ninguna página del
-# sitio enlaza esos archivos. Excluir la carpeta evita servirlas en
-# doshelenas.com y deja el repositorio como está, para que ese programa
-# pueda seguir haciendo push a media/.
-exclude:
-  - media
+# media/ se publica a propósito. El gabinete sube ahí las fotos de TikTok
+# y tanto TikTok (PULL_FROM_URL) como el teléfono del propietario las
+# descargan desde https://doshelenas.com/media/<autor>/<archivo>.
+# No excluir esta carpeta. robots.txt pide que no se indexe.
