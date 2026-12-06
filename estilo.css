@@ -73,7 +73,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 
 /* autores */
 .authors{background:var(--pale)}
-.agrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3.5vw,48px)}
+.agrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(24px,3.5vw,48px)}.agrid>.author{grid-column:span 2}.agrid>.author:nth-child(4):nth-last-child(2){grid-column:2 / span 2}.agrid>.author:nth-child(5):last-child{grid-column:4 / span 2}
 .author{background:var(--paper);border-radius:10px;border:1px solid var(--line);padding:clamp(22px,2.8vw,36px)}
 .ahead{display:flex;gap:16px;align-items:center;margin-bottom:16px}
 .mono{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:600 26px/1 "Cormorant Garamond",serif;color:#fff}
@@ -130,6 +130,6 @@ footer a{color:#fff}
 .ficha .social{margin:14px 0 0 -13px}
 @media(max-width:640px){footer .wrap{justify-content:center;text-align:center}footer .social{justify-content:center;width:100%}}
 
-@media(max-width:1100px){.agrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:900px){.books,.agrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1100px){.agrid{grid-template-columns:repeat(2,minmax(0,1fr))}.agrid>.author,.agrid>.author:nth-child(4):nth-last-child(2),.agrid>.author:nth-child(5):last-child{grid-column:auto}.agrid>.author:last-child:nth-child(odd){grid-column:1/-1;width:100%;max-width:calc((100% - clamp(24px,3.5vw,48px))/2);justify-self:center}}@media(max-width:900px){.books,.agrid{grid-template-columns:minmax(0,1fr)}.agrid>.author:nth-child(4):nth-last-child(2),.agrid>.author:nth-child(5):last-child,.agrid>.author:last-child:nth-child(odd){grid-column:auto;max-width:none;width:auto;justify-self:stretch}}
 @media(max-width:700px){.hero .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}.hero .wrap{text-align:center}.hero p.lead,.hero p.small{margin-inline:auto}.cameo{width:min(78%,320px)}.btn.ghost{margin-left:0}.ctas{display:flex;flex-direction:column;align-items:center;gap:10px}}
 @media(max-width:520px){.nav{gap:0 12px}.nav a{font-size:14px}.brand span{display:none}.bar{gap:0 8px}.lang{letter-spacing:.04em}}

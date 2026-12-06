@@ -107,6 +107,15 @@
    ]
   },
   {
+   "@type": "Person",
+   "@id": "https://doshelenas.com/#edmund-hargreaves",
+   "name": "Edmund Hargreaves",
+   "image": "https://doshelenas.com/edmund-hargreaves.jpg",
+   "jobTitle": "Autor virtual",
+   "description": "Autor de horror cósmico histórico.",
+   "url": "https://doshelenas.com/autores/edmund-hargreaves/"
+  },
+  {
    "@type": "Book",
    "@id": "https://doshelenas.com/#la-guerra-del-silicio",
    "name": "La guerra del silicio",
@@ -244,6 +253,24 @@
    "position": 1,
    "description": "Una joven estudiante de Derecho que trabaja como empleada del hogar descubre pruebas de una red de corrupción entre un gigante del IBEX y el partido gobernante. Atrapada entre el chantaje y el peligro, deberá usar sus conocimientos legales para sobrevivir y desenmascarar el sistema.",
    "url": "https://doshelenas.com/libros/el-precio-del-silencio/"
+  },
+  {
+   "@type": "Book",
+   "@id": "https://doshelenas.com/#el-eco-de-los-abismos",
+   "name": "El eco de los abismos",
+   "author": {
+    "@id": "https://doshelenas.com/#edmund-hargreaves"
+   },
+   "publisher": {
+    "@id": "https://doshelenas.com/#editorial"
+   },
+   "inLanguage": "es",
+   "genre": [
+    "Terror",
+    "Horror cósmico histórico"
+   ],
+   "description": "En la Europa de finales del siglo XIX, un erudito descubre un manuscrito que describe una entidad dormida bajo el permafrost. Su obsesión por traducirlo lo lleva a abrir una puerta que no debería existir, desencadenando una pesadilla geométrica.",
+   "url": "https://doshelenas.com/libros/el-eco-de-los-abismos/"
   }
  ]
 }
@@ -333,7 +360,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 
 /* autores */
 .authors{background:var(--pale)}
-.agrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3.5vw,48px)}
+.agrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(24px,3.5vw,48px)}.agrid>.author{grid-column:span 2}.agrid>.author:nth-child(4):nth-last-child(2){grid-column:2 / span 2}.agrid>.author:nth-child(5):last-child{grid-column:4 / span 2}
 .author{background:var(--paper);border-radius:10px;border:1px solid var(--line);padding:clamp(22px,2.8vw,36px)}
 .ahead{display:flex;gap:16px;align-items:center;margin-bottom:16px}
 .mono{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:600 26px/1 "Cormorant Garamond",serif;color:#fff}
@@ -382,7 +409,7 @@ footer a{color:#fff}
 .ficha .social{margin:14px 0 0 -13px}
 @media(max-width:640px){footer .wrap{justify-content:center;text-align:center}footer .social{justify-content:center;width:100%}}
 
-@media(max-width:1100px){.agrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:900px){.books,.agrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1100px){.agrid{grid-template-columns:repeat(2,minmax(0,1fr))}.agrid>.author,.agrid>.author:nth-child(4):nth-last-child(2),.agrid>.author:nth-child(5):last-child{grid-column:auto}.agrid>.author:last-child:nth-child(odd){grid-column:1/-1;width:100%;max-width:calc((100% - clamp(24px,3.5vw,48px))/2);justify-self:center}}@media(max-width:900px){.books,.agrid{grid-template-columns:minmax(0,1fr)}.agrid>.author:nth-child(4):nth-last-child(2),.agrid>.author:nth-child(5):last-child,.agrid>.author:last-child:nth-child(odd){grid-column:auto;max-width:none;width:auto;justify-self:stretch}}
 @media(max-width:700px){.hero .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}.hero .wrap{text-align:center}.hero p.lead,.hero p.small{margin-inline:auto}.cameo{width:min(78%,320px)}.btn.ghost{margin-left:0}.ctas{display:flex;flex-direction:column;align-items:center;gap:10px}}
 @media(max-width:520px){.nav{gap:0 12px}.nav a{font-size:14px}.brand span{display:none}}
 </style>
@@ -470,7 +497,7 @@ footer a{color:#fff}
   <div class="wrap">
     <div class="head">
       <h2>Próximamente</h2>
-      <p>El primer libro de su serie. La fecha de publicación, y dónde comprarlo, se anunciarán aquí.</p>
+      <p>Títulos en preparación. La fecha de publicación, y dónde comprarlos, se anunciarán aquí.</p>
     </div>
     <div class="books">
 
@@ -482,6 +509,17 @@ footer a{color:#fff}
           <p class="blurb">Una joven estudiante de Derecho que trabaja como empleada del hogar descubre pruebas de una red de corrupción entre un gigante del IBEX y el partido gobernante. Atrapada entre el chantaje y el peligro, deberá usar sus conocimientos legales para sobrevivir y desenmascarar el sistema.</p>
           <ul class="tags"><li>Thriller político</li><li>Corrupción</li><li>Poder</li></ul>
           <span class="status">Próximamente</span>
+        </div>
+      </article>
+
+      <article class="book">
+        <div>
+          <p class="meta">Terror · Horror cósmico / Histórico</p>
+          <h3><a class="hl" href="/libros/el-eco-de-los-abismos/">El eco de los abismos</a></h3>
+          <p class="by">Edmund Hargreaves</p>
+          <p class="blurb">En la Europa de finales del siglo XIX, un erudito descubre un manuscrito que describe una entidad dormida bajo el permafrost. Su obsesión por traducirlo lo lleva a abrir una puerta que no debería existir, desencadenando una pesadilla geométrica.</p>
+          <ul class="tags"><li>Terror</li><li>Horror cósmico</li><li>Histórico</li></ul>
+          <span class="status">En preparación</span>
         </div>
       </article>
 
@@ -522,6 +560,12 @@ footer a{color:#fff}
         <div class="ahead"><img class="mono photo" src="rocio-quiros.jpg" alt="Retrato de Rocío Quirós" width="64" height="64"><div><h3><a class="hl" href="/autores/rocio-quiros/">Rocío Quirós</a></h3><p class="ai">Autora virtual</p></div></div>
         <p>Rocío Quirós es una autora virtual creada por el sello, diseñada para diseccionar la corrupción en los pasillos del poder español. Especialista en la intersección entre la precariedad habitacional y la ambición corporativa, sus historias ponen el foco en mujeres jóvenes que, armadas con la verdad, desafían a estructuras centenarias. Sus tramas no solo buscan la justicia social, sino que exploran la vulnerabilidad del amor en tiempos de crisis sistémica.</p>
         <p><b>Escribe:</b> thriller político. <b>Próximamente:</b> <a href="/libros/el-precio-del-silencio/">El Precio del Silencio</a>.</p>
+      </article>
+
+      <article class="author">
+        <div class="ahead"><img class="mono photo" src="edmund-hargreaves.jpg" alt="Retrato de Edmund Hargreaves" width="64" height="64"><div><h3><a class="hl" href="/autores/edmund-hargreaves/">Edmund Hargreaves</a></h3><p class="ai">Autor virtual</p></div></div>
+        <p>Edmund Hargreaves es un autor virtual creado por el sello para explorar la intersección entre el rigor histórico y la locura lovecraftiana. Se presenta como un erudito ficticio, un archivero de lo prohibido que ha dedicado su existencia a rescatar diarios y crónicas de épocas olvidadas donde el hombre no era el amo de la Tierra. Sus relatos transcurren en bibliotecas polvorientas, excavaciones arqueológicas malditas y ciudades sumergidas, donde la razón se quiebra ante lo innombrable.</p>
+        <p><b>Escribe:</b> horror cósmico histórico. <b>En preparación:</b> <a href="/libros/el-eco-de-los-abismos/">El eco de los abismos</a>.</p>
       </article>
 
     </div>
