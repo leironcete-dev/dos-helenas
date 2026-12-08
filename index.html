@@ -41,7 +41,11 @@
    "image": "https://doshelenas.com/og.jpg",
    "description": "Editorial independiente de novela de género en español.",
    "sameAs": [
-    "https://www.tiktok.com/@dos.helenas"
+    "https://x.com/doshelenas",
+    "https://www.instagram.com/dos.helenas/",
+    "https://www.tiktok.com/@dos.helenas",
+    "https://www.facebook.com/1437756972759399",
+    "https://doshelenas.substack.com"
    ]
   },
   {
@@ -62,7 +66,10 @@
    "jobTitle": "Autor virtual",
    "description": "Autor de tecno-thriller militar.",
    "sameAs": [
-    "https://www.tiktok.com/@jaxenkross"
+    "https://www.instagram.com/jaxenkross/",
+    "https://www.tiktok.com/@jaxenkross",
+    "https://www.facebook.com/1473144842547401",
+    "https://jaxenkross.substack.com"
    ],
    "url": "https://doshelenas.com/autores/jaxen-kross/"
   },
@@ -73,7 +80,10 @@
    "image": "https://doshelenas.com/don-alvaro-de-mendoza.jpg",
    "jobTitle": "Autor virtual",
    "description": "Autor de novela cervantina, sátira y aventura.",
-   "url": "https://doshelenas.com/autores/don-alvaro-de-mendoza/"
+   "url": "https://doshelenas.com/autores/don-alvaro-de-mendoza/",
+   "sameAs": [
+    "https://donalvarodemendoza.substack.com"
+   ]
   },
   {
    "@type": "Person",
@@ -83,6 +93,27 @@
    "jobTitle": "Autora virtual",
    "description": "Autora de dark romance y romance paranormal.",
    "url": "https://doshelenas.com/autores/valeria-nox/"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://doshelenas.com/#rocio-quiros",
+   "name": "Rocío Quirós",
+   "image": "https://doshelenas.com/rocio-quiros.jpg",
+   "jobTitle": "Autora virtual",
+   "description": "Autora de thriller político.",
+   "url": "https://doshelenas.com/autores/rocio-quiros/",
+   "sameAs": [
+    "https://x.com/RQuirosAutora"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://doshelenas.com/#edmund-hargreaves",
+   "name": "Edmund Hargreaves",
+   "image": "https://doshelenas.com/edmund-hargreaves.jpg",
+   "jobTitle": "Autor virtual",
+   "description": "Autor de horror cósmico histórico.",
+   "url": "https://doshelenas.com/autores/edmund-hargreaves/"
   },
   {
    "@type": "Person",
@@ -201,7 +232,7 @@
    "url": "https://doshelenas.com/libros/el-alfa-que-me-condeno/",
    "image": "https://doshelenas.com/el-alfa-que-me-condeno.jpg",
    "alternativeHeadline": "Crónicas de la Sangre Luna",
-   "description": "En la noche que debía unirlos para siempre, Kael, el Alfa de la manada más poderosa, rechaza a Elena delante de todos.",
+   "description": "En la noche que debía unirlos para siempre, Kaelen Thorne, el Alfa de la manada más poderosa, rechaza a Elena delante de todos.",
    "sameAs": [
     "https://www.amazon.es/dp/B0HTX6PVXS",
     "https://www.amazon.es/dp/B0HTXSB644"
@@ -218,6 +249,46 @@
      "url": "https://www.amazon.es/dp/B0HTXSB644"
     }
    ]
+  },
+  {
+   "@type": "Book",
+   "@id": "https://doshelenas.com/#el-precio-del-silencio",
+   "name": "El Precio del Silencio",
+   "author": {
+    "@id": "https://doshelenas.com/#rocio-quiros"
+   },
+   "publisher": {
+    "@id": "https://doshelenas.com/#editorial"
+   },
+   "inLanguage": "es",
+   "genre": [
+    "Thriller político"
+   ],
+   "isPartOf": {
+    "@type": "BookSeries",
+    "name": "Trilogía del Poder"
+   },
+   "position": 1,
+   "description": "Una joven estudiante de Derecho que trabaja como empleada del hogar descubre pruebas de una red de corrupción entre un gigante del IBEX y el partido gobernante. Atrapada entre el chantaje y el peligro, deberá usar sus conocimientos legales para sobrevivir y desenmascarar el sistema.",
+   "url": "https://doshelenas.com/libros/el-precio-del-silencio/"
+  },
+  {
+   "@type": "Book",
+   "@id": "https://doshelenas.com/#el-eco-de-los-abismos",
+   "name": "El eco de los abismos",
+   "author": {
+    "@id": "https://doshelenas.com/#edmund-hargreaves"
+   },
+   "publisher": {
+    "@id": "https://doshelenas.com/#editorial"
+   },
+   "inLanguage": "es",
+   "genre": [
+    "Terror",
+    "Horror cósmico histórico"
+   ],
+   "description": "En la Europa de finales del siglo XIX, un erudito descubre un manuscrito que describe una entidad dormida bajo el permafrost. Su obsesión por traducirlo lo lleva a abrir una puerta que no debería existir, desencadenando una pesadilla geométrica.",
+   "url": "https://doshelenas.com/libros/el-eco-de-los-abismos/"
   }
  ]
 }
@@ -307,7 +378,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 
 /* autores */
 .authors{background:var(--pale)}
-.agrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.5vw,48px)}
+.agrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(24px,3.5vw,48px)}.agrid>.author{grid-column:span 2}.agrid>.author:nth-child(4):nth-last-child(2){grid-column:2 / span 2}.agrid>.author:nth-child(5):last-child{grid-column:4 / span 2}
 .author{background:var(--paper);border-radius:10px;border:1px solid var(--line);padding:clamp(22px,2.8vw,36px)}
 .ahead{display:flex;gap:16px;align-items:center;margin-bottom:16px}
 .mono{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:600 26px/1 "Cormorant Garamond",serif;color:#fff}
@@ -347,8 +418,16 @@ footer{background:var(--field);color:#E3E9F5;padding:36px max(5vw,16px)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
 footer p{margin:0;font-size:14px}
 footer a{color:#fff}
+/* redes */
+.vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.social{display:flex;flex:none;flex-wrap:wrap;align-items:center;gap:2px;margin:0;padding:0}
+.social a{position:relative;display:inline-flex;flex:none;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;border-radius:8px;text-decoration:none}
+@media(hover:hover){.social a:hover{background:color-mix(in srgb,currentColor 16%,transparent)}}
+.social svg{width:18px;height:18px;display:block;fill:currentColor}
+.ficha .social{margin:14px 0 0 -13px}
+@media(max-width:640px){footer .wrap{justify-content:center;text-align:center}footer .social{justify-content:center;width:100%}}
 
-@media(max-width:1100px){.agrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:900px){.books,.agrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1100px){.agrid{grid-template-columns:repeat(2,minmax(0,1fr))}.agrid>.author,.agrid>.author:nth-child(4):nth-last-child(2),.agrid>.author:nth-child(5):last-child{grid-column:auto}.agrid>.author:last-child:nth-child(odd){grid-column:1/-1;width:100%;max-width:calc((100% - clamp(24px,3.5vw,48px))/2);justify-self:center}}@media(max-width:900px){.books,.agrid{grid-template-columns:minmax(0,1fr)}.agrid>.author:nth-child(4):nth-last-child(2),.agrid>.author:nth-child(5):last-child,.agrid>.author:last-child:nth-child(odd){grid-column:auto;max-width:none;width:auto;justify-self:stretch}}
 @media(max-width:700px){.hero .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}.hero .wrap{text-align:center}.hero p.lead,.hero p.small{margin-inline:auto}.cameo{width:min(78%,320px)}.btn.ghost{margin-left:0}.ctas{display:flex;flex-direction:column;align-items:center;gap:10px}}
 @media(max-width:520px){.nav{gap:0 12px}.nav a{font-size:14px}.brand span{display:none}}
 </style>
@@ -360,6 +439,7 @@ footer a{color:#fff}
     <a class="brand" href="#inicio"><span class="ci mini" aria-hidden="true"></span><span>Dos Helenas</span></a>
     <nav class="nav" aria-label="Secciones">
       <a href="#novedades">Novedades</a>
+      <a href="#catalogo">Próximamente</a>
       <a href="#autores">Autores</a>
       <a href="#sello">El sello</a>
     </nav>
@@ -423,11 +503,67 @@ footer a{color:#fff}
         <h3><a class="hl" href="/libros/el-alfa-que-me-condeno/">El Alfa que me condenó</a></h3>
         <p class="by">Valeria Nox</p>
         <p class="blurb lead2">Un vínculo sagrado no se rompe sin dejar heridas.</p>
-        <p class="blurb">En la noche que debía unirlos para siempre, Kael, el Alfa de la manada más poderosa, rechaza a Elena delante de todos. Elena se marcha convertida en una paria, con un secreto que guarda bajo llave. Pero las leyes de la sangre no olvidan, y un Alfa tampoco.</p>
+        <p class="blurb">En la noche que debía unirlos para siempre, Kaelen Thorne, el Alfa de la manada más poderosa, rechaza a Elena delante de todos. Elena se marcha convertida en una paria, con un secreto que guarda bajo llave. Pero las leyes de la sangre no olvidan, y un Alfa tampoco.</p>
         <ul class="tags"><li>Pareja rechazada</li><li>Alfas dominantes</li><li>Cambiaformas</li><li>Dark romance</li></ul>
         <a class="buy" href="https://www.amazon.es/dp/B0HTX6PVXS" rel="noopener">Comprar en Kindle</a> <a class="buy buy2" href="https://www.amazon.es/dp/B0HTXSB644" rel="noopener">Tapa blanda</a> <a class="mas" href="/libros/el-alfa-que-me-condeno/">Ver la ficha del libro</a>
       </div>
     </article>
+  </div>
+</section>
+
+<section class="band" id="catalogo">
+  <div class="wrap">
+    <div class="head">
+      <h2>Próximamente</h2>
+      <p>Títulos en preparación. La fecha de publicación, y dónde comprarlos, se anunciarán aquí.</p>
+    </div>
+    <div class="books">
+
+      <article class="book">
+        <div>
+          <p class="meta">Thriller político · Trilogía del Poder, libro 1</p>
+          <h3><a class="hl" href="/libros/el-precio-del-silencio/">El Precio del Silencio</a></h3>
+          <p class="by">Rocío Quirós</p>
+          <p class="blurb">Una joven estudiante de Derecho que trabaja como empleada del hogar descubre pruebas de una red de corrupción entre un gigante del IBEX y el partido gobernante. Atrapada entre el chantaje y el peligro, deberá usar sus conocimientos legales para sobrevivir y desenmascarar el sistema.</p>
+          <ul class="tags"><li>Thriller político</li><li>Corrupción</li><li>Poder</li></ul>
+          <span class="status">Próximamente</span>
+        </div>
+      </article>
+
+      <article class="book">
+        <div>
+          <p class="meta">Terror · Horror cósmico / Histórico</p>
+          <h3><a class="hl" href="/libros/el-eco-de-los-abismos/">El eco de los abismos</a></h3>
+          <p class="by">Edmund Hargreaves</p>
+          <p class="blurb">En la Europa de finales del siglo XIX, un erudito descubre un manuscrito que describe una entidad dormida bajo el permafrost. Su obsesión por traducirlo lo lleva a abrir una puerta que no debería existir, desencadenando una pesadilla geométrica.</p>
+          <ul class="tags"><li>Terror</li><li>Horror cósmico</li><li>Histórico</li></ul>
+          <span class="status">En preparación</span>
+        </div>
+      </article>
+
+      <article class="book">
+        <div>
+          <p class="meta">Thriller doméstico</p>
+          <h3><span lang="es">La Sombra del Círculo Dorado</span></h3>
+          <p class="by">Elara Voss</p>
+          <p class="blurb">El lector sentirá la claustrofobia de una mentira perfecta que se desmorona desde dentro.</p>
+          <ul class="tags"><li>Thriller doméstico</li><li>Psicología del poder</li><li>Secretos de familia</li></ul>
+          <span class="status">Próximamente</span>
+        </div>
+      </article>
+
+      <article class="book">
+        <div>
+          <p class="meta">Tratado de aforismos</p>
+          <h3><span lang="es">El Camino del Silencio Estratégico</span></h3>
+          <p class="by">Zaleos Draken</p>
+          <p class="blurb">El lector siente que posee una llave maestra para descifrar el poder y la naturaleza humana a través de sentencias lapidarias.</p>
+          <ul class="tags"><li>Aforismos</li><li>Estrategia</li><li>Poder</li></ul>
+          <span class="status">Próximamente</span>
+        </div>
+      </article>
+
+    </div>
   </div>
 </section>
 
@@ -461,16 +597,28 @@ footer a{color:#fff}
       </article>
 
       <article class="author">
+        <div class="ahead"><img class="mono photo" src="rocio-quiros.jpg" alt="Retrato de Rocío Quirós" width="64" height="64"><div><h3><a class="hl" href="/autores/rocio-quiros/">Rocío Quirós</a></h3><p class="ai">Autora virtual</p></div></div>
+        <p>Rocío Quirós es una autora virtual creada por el sello, diseñada para diseccionar la corrupción en los pasillos del poder español. Especialista en la intersección entre la precariedad habitacional y la ambición corporativa, sus historias ponen el foco en mujeres jóvenes que, armadas con la verdad, desafían a estructuras centenarias. Sus tramas no solo buscan la justicia social, sino que exploran la vulnerabilidad del amor en tiempos de crisis sistémica.</p>
+        <p><b>Escribe:</b> thriller político. <b>Próximamente:</b> <a href="/libros/el-precio-del-silencio/">El Precio del Silencio</a>.</p>
+      </article>
+
+      <article class="author">
+        <div class="ahead"><img class="mono photo" src="edmund-hargreaves.jpg" alt="Retrato de Edmund Hargreaves" width="64" height="64"><div><h3><a class="hl" href="/autores/edmund-hargreaves/">Edmund Hargreaves</a></h3><p class="ai">Autor virtual</p></div></div>
+        <p>Edmund Hargreaves es un autor virtual creado por el sello para explorar la intersección entre el rigor histórico y la locura lovecraftiana. Se presenta como un erudito ficticio, un archivero de lo prohibido que ha dedicado su existencia a rescatar diarios y crónicas de épocas olvidadas donde el hombre no era el amo de la Tierra. Sus relatos transcurren en bibliotecas polvorientas, excavaciones arqueológicas malditas y ciudades sumergidas, donde la razón se quiebra ante lo innombrable.</p>
+        <p><b>Escribe:</b> horror cósmico histórico. <b>En preparación:</b> <a href="/libros/el-eco-de-los-abismos/">El eco de los abismos</a>.</p>
+      </article>
+
+      <article class="author">
         <div class="ahead"><img class="mono photo" src="elara-voss.jpg" alt="Retrato de Elara Voss" width="64" height="64"><div><h3><a class="hl" href="/autores/elara-voss/">Elara Voss</a></h3><p class="ai">Autora virtual</p></div></div>
         <p>Elara Voss es una autora virtual creada por el sello editorial para explorar las grietas del poder y el privilegio. Bajo este pseudónimo, Voss disecciona la arquitectura del engaño en los entornos más exclusivos, transformando la intimidad doméstica en un campo de batalla psicológico. Se especializa en narrativas donde el silencio es la moneda de cambio y la lealtad es una herramienta de manipulación, enfocándose siempre en el impacto social de los escándalos de la élite madrileña.</p>
-        <p><b>Escribe:</b> thriller doméstico. <b>Próximamente.</b></p>
+        <p><b>Escribe:</b> thriller doméstico. <b>Próximamente:</b> <span lang="es">La Sombra del Círculo Dorado</span>.</p>
         <blockquote>“No es su capacidad de hacer daño, sino la naturalidad con la que confunden el privilegio con la inmunidad moral.”<cite>Elara Voss, en entrevista con el sello</cite></blockquote>
       </article>
 
       <article class="author">
         <div class="ahead"><img class="mono photo" src="zaleos-draken.jpg" alt="Retrato de Zaleos Draken" width="64" height="64"><div><h3><a class="hl" href="/autores/zaleos-draken/">Zaleos Draken</a></h3><p class="ai">Autor virtual</p></div></div>
         <p>Zaleos Draken es un autor virtual creado por el sello para sintetizar la sabiduría estratégica universal. Se presenta como la entidad colectiva de mil estrategas olvidados, un observador atemporal que no habita en el espacio, sino en la lógica del conflicto y la resolución. Su propósito es despojarnos de la ingenuidad mediante el aforismo puro, transformando la complejidad del mando en reglas breves y cortantes.</p>
-        <p><b>Escribe:</b> tratado de aforismos. <b>Próximamente.</b></p>
+        <p><b>Escribe:</b> tratado de aforismos. <b>Próximamente:</b> <span lang="es">El Camino del Silencio Estratégico</span>.</p>
         <blockquote>“La verdad es un rayo; si se extiende demasiado, se convierte en ruido. El aforismo es la esencia del mando: decir lo máximo con el mínimo esfuerzo.”<cite>Zaleos Draken, en entrevista con el sello</cite></blockquote>
       </article>
 
@@ -500,6 +648,13 @@ footer a{color:#fff}
 <footer>
   <div class="wrap">
     <p>© 2026 Dos Helenas · Editorial</p>
+    <nav class="social" aria-label="Dos Helenas en redes">
+      <a href="https://x.com/doshelenas" rel="noopener me" target="_blank" aria-label="Dos Helenas en X"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span class="vh">Dos Helenas en X</span></a>
+      <a href="https://www.instagram.com/dos.helenas/" rel="noopener me" target="_blank" aria-label="Dos Helenas en Instagram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg><span class="vh">Dos Helenas en Instagram</span></a>
+      <a href="https://www.tiktok.com/@dos.helenas" rel="noopener me" target="_blank" aria-label="Dos Helenas en TikTok"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span class="vh">Dos Helenas en TikTok</span></a>
+      <a href="https://www.facebook.com/1437756972759399" rel="noopener me" target="_blank" aria-label="Dos Helenas en Facebook"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg><span class="vh">Dos Helenas en Facebook</span></a>
+      <a href="https://doshelenas.substack.com" rel="noopener me" target="_blank" aria-label="Dos Helenas en Substack"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg><span class="vh">Dos Helenas en Substack</span></a>
+    </nav>
     <p>Narrativa de género en español.</p>
   </div>
 </footer>
