@@ -19,6 +19,7 @@ PAIRS = [
     ("el-alfa-que-me-condeno.md", "libros/el-alfa-que-me-condeno/capitulo-1/index.html", 2419),
     ("el-eco-de-los-abismos.md", "libros/el-eco-de-los-abismos/capitulo-1/index.html", 4051),
     ("el-precio-del-silencio.md", "libros/el-precio-del-silencio/capitulo-1/index.html", 2751),
+    ("el-camino-del-silencio-estrategico.md", "libros/el-camino-del-silencio-estrategico/capitulo-1/index.html", 449),
 ]
 
 VOID = {
@@ -40,12 +41,14 @@ FILES = [
     "libros/el-alfa-que-me-condeno/index.html",
     "libros/el-eco-de-los-abismos/index.html",
     "libros/el-precio-del-silencio/index.html",
+    "libros/el-camino-del-silencio-estrategico/index.html",
     "en/books/the-silicon-war/index.html",
     "en/books/la-guerra-del-silicio/index.html",
     "en/books/el-quijote-en-el-tiempo-i/index.html",
     "en/books/el-alfa-que-me-condeno/index.html",
     "en/books/el-eco-de-los-abismos/index.html",
     "en/books/el-precio-del-silencio/index.html",
+    "en/books/el-camino-del-silencio-estrategico/index.html",
     "sitemap.xml",
 ]
 
@@ -162,7 +165,13 @@ def main():
                 bad(f"{rel}: HTML {parser.errors} pila={parser.stack[-5:]}")
             for item in check_links(page):
                 bad(f"{rel}: {item}")
-        old = subprocess.check_output(["git", "show", f"main:{rel}"], cwd=ROOT, text=True)
+        try:
+            old = subprocess.check_output(
+                ["git", "show", f"main:{rel}"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL
+            )
+        except subprocess.CalledProcessError:
+            print(f"OK nuevo {rel}")
+            continue
         new = page.read_text(encoding="utf-8")
         for marker in MARKERS:
             if marker in old and marker not in new:

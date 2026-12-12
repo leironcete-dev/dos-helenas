@@ -198,6 +198,22 @@ BOOKS = [
         "image_alt": "Sello de Dos Helenas",
         "words": 2751,
         "en_href": "/en/books/el-precio-del-silencio/",
+        "author_x": "https://x.com/RQuirosAutora",
+        "coming": True,
+    },
+    {
+        "source": "el-camino-del-silencio-estrategico.md",
+        "out": ROOT / "libros/el-camino-del-silencio-estrategico/capitulo-1/index.html",
+        "lang": "es",
+        "book": "El Camino del Silencio Estratégico",
+        "author": "Zaleos Draken",
+        "author_href": "/autores/zaleos-draken/",
+        "canonical": "https://doshelenas.com/libros/el-camino-del-silencio-estrategico/capitulo-1/",
+        "book_url": "https://doshelenas.com/libros/el-camino-del-silencio-estrategico/",
+        "image": "https://doshelenas.com/el-camino-del-silencio-estrategico.jpg",
+        "image_alt": "Portada de El Camino del Silencio Estratégico, de Zaleos Draken",
+        "words": 449,
+        "en_href": "/en/books/el-camino-del-silencio-estrategico/",
         "coming": True,
     },
 ]
@@ -262,10 +278,21 @@ def edition_bits(book):
 def cta(book):
     if book.get("coming"):
         redes = social_nav("es")
+        author = html.escape(book["author"])
+        title = html.escape(book["book"])
+        links = (
+            f'<a class="buy" href="../">Ver la ficha del libro</a>'
+            f'<a class="buy alt" href="{book["author_href"]}">{author}</a>'
+        )
+        if book.get("author_x"):
+            links += (
+                f'<a class="buy alt" href="{book["author_x"]}" rel="noopener" '
+                f'target="_blank">{author} en X</a>'
+            )
         return f'''<aside class="cta-lectura" id="seguir">
         <h2>Próximamente en Amazon</h2>
-        <p>Este capítulo es una muestra. <em>El Precio del Silencio</em> se publicará en Amazon. La ficha del libro, la página de Rocío Quirós y las redes del sello anunciarán el lanzamiento.</p>
-        <p class="compras"><a class="buy" href="../">Ver la ficha del libro</a><a class="buy alt" href="/autores/rocio-quiros/">Rocío Quirós</a><a class="buy alt" href="https://x.com/RQuirosAutora" rel="noopener" target="_blank">Rocío Quirós en X</a></p>
+        <p>Este capítulo es una muestra. <em>{title}</em> se publicará en Amazon. La ficha del libro, la página de {author} y las redes del sello anunciarán el lanzamiento.</p>
+        <p class="compras">{links}</p>
         <p class="cta-nota">Dos Helenas en redes</p>
         {redes}
       </aside>'''
