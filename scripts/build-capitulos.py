@@ -94,6 +94,13 @@ BOOKS = [
             buy("https://www.amazon.es/dp/B0HJ2WDL73", "Comprar en Kindle"),
             buy("https://www.amazon.es/dp/B0HT92RZKM", "Tapa blanda", primary=False),
         ],
+        "edition_note": 'Edición en inglés: <a href="/en/books/the-silicon-war/chapter-1/" hreflang="en" lang="en">The Silicon War: The Awakening of ARES</a>.',
+        "edition": {
+            "href": "/en/books/the-silicon-war/chapter-1/",
+            "hreflang": "en",
+            "lang": "en",
+            "label": "Leer en inglés",
+        },
     },
     {
         "source": "the-silicon-war-en.md",
@@ -113,8 +120,16 @@ BOOKS = [
             ("en", "https://doshelenas.com/en/books/the-silicon-war/chapter-1/"),
             ("x-default", "https://doshelenas.com/libros/la-guerra-del-silicio/capitulo-1/"),
         ],
-        "cbuys": [buy("https://www.amazon.com/dp/B0HV1X31J3", "Kindle on Amazon")],
-        "status": "Paperback: coming soon",
+        "cbuys": [
+            buy("https://www.amazon.com/dp/B0HV1X31J3", "Kindle on Amazon"),
+            buy("https://www.amazon.com/dp/B0HV8CLWG7", "Paperback on Amazon", primary=False),
+        ],
+        "edition": {
+            "href": "/libros/la-guerra-del-silicio/capitulo-1/",
+            "hreflang": "es",
+            "lang": "es",
+            "label": "Spanish edition",
+        },
     },
     {
         "source": "el-quijote-en-el-tiempo-i.md",
@@ -193,13 +208,13 @@ def lang_nav(book):
         en = book["en_href"]
         return f'''<nav class="lang" aria-label="Idioma">
         <span lang="es" aria-current="page">ES</span>
-        <span class="langsep" aria-hidden="true">/</span>
+        <span class="langsep" aria-hidden="true">|</span>
         <a href="{en}" hreflang="en" lang="en" aria-label="English">EN</a>
       </nav>'''
     es = book["es_href"]
     return f'''<nav class="lang" aria-label="Language">
         <a href="{es}" hreflang="es" lang="es" aria-label="Español">ES</a>
-        <span class="langsep" aria-hidden="true">/</span>
+        <span class="langsep" aria-hidden="true">|</span>
         <span lang="en" aria-current="page">EN</span>
       </nav>'''
 
@@ -232,6 +247,18 @@ def header(book):
 </header>'''
 
 
+def edition_bits(book):
+    note = f'<p>{book["edition_note"]}</p>' if book.get("edition_note") else ""
+    ed = book.get("edition")
+    link = ""
+    if ed:
+        link = (
+            f'<a class="buy alt" href="{ed["href"]}" hreflang="{ed["hreflang"]}" '
+            f'lang="{ed["lang"]}">{ed["label"]}</a>'
+        )
+    return note, link
+
+
 def cta(book):
     if book.get("coming"):
         redes = social_nav("es")
@@ -242,20 +269,21 @@ def cta(book):
         <p class="cta-nota">Dos Helenas en redes</p>
         {redes}
       </aside>'''
+    note, edition = edition_bits(book)
+    status = f'<span class="status">{book["status"]}</span>' if book.get("status") else ""
+    buys = "".join(book["cbuys"])
     if book["lang"] == "en":
-        status = f'<span class="status">{book["status"]}</span>' if book.get("status") else ""
-        buys = "".join(book["cbuys"])
         return f'''<aside class="cta-lectura" id="seguir">
         <h2>Keep reading</h2>
         <p>This chapter is a free preview. The novel is on sale at Amazon.</p>
-        <p class="compras">{buys}{status}<a class="mas" href="../">Back to the book page</a></p>
+        {note}
+        <p class="compras">{buys}{edition}{status}<a class="mas" href="../">Back to the book page</a></p>
       </aside>'''
-    status = f'<span class="status">{book["status"]}</span>' if book.get("status") else ""
-    buys = "".join(book["cbuys"])
     return f'''<aside class="cta-lectura" id="seguir">
         <h2>Sigue leyendo</h2>
         <p>Este capítulo es una muestra gratuita. La novela completa está a la venta en Amazon.</p>
-        <p class="compras">{buys}{status}<a class="mas" href="../">Ver la ficha del libro</a></p>
+        {note}
+        <p class="compras">{buys}{edition}{status}<a class="mas" href="../">Ver la ficha del libro</a></p>
       </aside>'''
 
 
@@ -263,7 +291,7 @@ def description(book):
     if book["lang"] == "en":
         return (
             f"Read chapter 1 of {book['book']}, by {book['author']}, free. "
-            "A preview from Dos Helenas. Kindle is on sale; the paperback is coming soon."
+            "A preview from Dos Helenas. Kindle and paperback are on sale."
         )
     if book.get("coming"):
         return (

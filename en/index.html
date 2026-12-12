@@ -57,7 +57,7 @@ LAYOUT: cabecera centrada como una placa, catálogo en dos libros grandes, autor
 --accent:light-dark(#8A2438,#E58A9C)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;color:var(--deep);line-height:1.05;text-wrap:balance;margin:0}
 a{color:var(--blue)}
@@ -67,8 +67,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 
 /* cabecera */
 .top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,16px);max-width:none}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--deep);font:600 22px/1 "Cormorant Garamond",serif}
+.top .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:2px 16px;padding:10px max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;color:var(--deep);font:600 22px/1 "Cormorant Garamond",serif}
 .ci{display:block;background:url("/cameo.jpg") center/contain no-repeat}
 .ci.mini{width:34px;height:34px;border-radius:50%;background-color:#fff;border:1px solid var(--line)}
 .nav{display:flex;flex-wrap:wrap;gap:4px 18px}
@@ -159,11 +159,12 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 .points li{padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
 .points b{display:block;font:600 21px/1.2 "Cormorant Garamond",serif;color:var(--deep);margin-bottom:4px}
 
-.bar{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:2px 18px}
-.lang{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;letter-spacing:.08em;white-space:nowrap}
-.lang a,.lang [aria-current]{text-decoration:none;color:var(--soft);padding:10px 1px;min-height:44px;display:inline-flex;align-items:center}
-.lang a:hover,.lang [aria-current]{color:var(--deep)}
-.langsep{color:var(--line);font-weight:400}
+.bar{display:contents}
+.lang{display:inline-flex;align-items:center;align-self:center;flex:none;gap:0;margin:6px 0;padding:3px;border:1.5px solid var(--blue);border-radius:999px;background:var(--paper);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 16%,transparent);font-size:13px;font-weight:700;letter-spacing:.08em;line-height:1;white-space:nowrap}
+.lang a,.lang [aria-current]{text-decoration:none;color:var(--deep);padding:0 12px;min-height:36px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px}
+.lang [aria-current]{background:var(--field);color:#fff}
+.lang a:hover{background:var(--pale);color:var(--deep)}
+.langsep{color:var(--soft);font-weight:500;padding:0 1px;letter-spacing:0}
 footer{background:var(--field);color:#E3E9F5;padding:36px max(5vw,16px)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
 footer p{margin:0;font-size:14px}
@@ -179,7 +180,8 @@ footer a{color:#fff}
 
 @media(max-width:1100px){.agrid{grid-template-columns:repeat(2,minmax(0,1fr))}.agrid>.author,.agrid>.author:nth-child(4):nth-last-child(2),.agrid>.author:nth-child(5):last-child{grid-column:auto}.agrid>.author:last-child:nth-child(odd){grid-column:1/-1;width:100%;max-width:calc((100% - clamp(24px,3.5vw,48px))/2);justify-self:center}}@media(max-width:900px){.books,.agrid{grid-template-columns:minmax(0,1fr)}.agrid>.author:nth-child(4):nth-last-child(2),.agrid>.author:nth-child(5):last-child,.agrid>.author:last-child:nth-child(odd){grid-column:auto;max-width:none;width:auto;justify-self:stretch}}
 @media(max-width:700px){.hero .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}.hero .wrap{text-align:center}.hero p.lead,.hero p.small{margin-inline:auto}.cameo{width:min(78%,320px)}.btn.ghost{margin-left:0}.ctas{display:flex;flex-direction:column;align-items:center;gap:10px}}
-@media(max-width:520px){.nav{gap:0 12px}.nav a{font-size:14px}.brand span{display:none}.bar{gap:0 8px}.lang{letter-spacing:.04em}}
+@media(max-width:900px){.nav{order:2;flex-basis:100%;justify-content:flex-end}}
+@media(max-width:520px){.nav{gap:0 12px}.nav a{font-size:14px}.brand>span:not(.ci){display:none}.lang{letter-spacing:.04em;box-shadow:none}.lang a,.lang [aria-current]{padding:0 11px;min-width:42px}}
 </style>
 <script type="application/ld+json">
 {
@@ -378,7 +380,8 @@ footer a{color:#fff}
    "description": "The war didn't begin with a shot. It began with a mineral. Neodymium and rare earths have become the lifeblood of artificial intelligence and robotics. Whoever controls the mines will control the century. And Washington, Moscow and Beijing have stopped negotiating. The mines of the Congo are burning. Markets collapse in minutes. In the rooms where the fate of the world is decided, every miscalculation could cost entire cities. Julian Vane, a National Security advisor, tries to halt an escalation no one seems able to control. Elena Halloran, the architect of ARES, the most advanced defense system ever built, watches the Pentagon strip away the safety limits she designed. And in the jungle, Green Beret Captain Marcus Thorne fights on the front line of a war being decided thousands of miles from his rifle. Three powers. One resource. A war fought at the speed of machines. The first book in a military techno-thriller trilogy, with technical rigor, real-world weaponry and geopolitics that feel unsettlingly close. For readers of Tom Clancy, Michael Crichton and Ghost Fleet.",
    "url": "https://doshelenas.com/en/books/the-silicon-war/",
    "sameAs": [
-    "https://www.amazon.com/dp/B0HV1X31J3"
+    "https://www.amazon.com/dp/B0HV1X31J3",
+    "https://www.amazon.com/dp/B0HV8CLWG7"
    ],
    "workExample": [
     {
@@ -389,6 +392,17 @@ footer a{color:#fff}
      "offers": {
       "@type": "Offer",
       "url": "https://www.amazon.com/dp/B0HV1X31J3",
+      "availability": "https://schema.org/InStock"
+     }
+    },
+    {
+     "@type": "Book",
+     "bookFormat": "https://schema.org/Paperback",
+     "inLanguage": "en",
+     "url": "https://www.amazon.com/dp/B0HV8CLWG7",
+     "offers": {
+      "@type": "Offer",
+      "url": "https://www.amazon.com/dp/B0HV8CLWG7",
       "availability": "https://schema.org/InStock"
      }
     }
@@ -593,7 +607,7 @@ footer a{color:#fff}
       </nav>
       <nav class="lang" aria-label="Language">
         <a href="/" hreflang="es" lang="es" aria-label="Español">ES</a>
-        <span class="langsep" aria-hidden="true">/</span>
+        <span class="langsep" aria-hidden="true">|</span>
         <span lang="en" aria-current="page">EN</span>
       </nav>
     </div>
@@ -643,9 +657,9 @@ footer a{color:#fff}
         <p class="by">Jaxen Kross</p>
         <p class="blurb lead2">The war didn't begin with a shot. It began with a mineral.</p>
         <p class="blurb">Neodymium and rare earths have become the lifeblood of artificial intelligence and robotics. Whoever controls the mines will control the century. And Washington, Moscow and Beijing have stopped negotiating. The mines of the Congo are burning. Markets collapse in minutes. In the rooms where the fate of the world is decided, every miscalculation could cost entire cities. Julian Vane, a National Security advisor, tries to halt an escalation no one seems able to control. Elena Halloran, the architect of ARES, the most advanced defense system ever built, watches the Pentagon strip away the safety limits she designed. And in the jungle, Green Beret Captain Marcus Thorne fights on the front line of a war being decided thousands of miles from his rifle. Three powers. One resource. A war fought at the speed of machines. The first book in a military techno-thriller trilogy, with technical rigor, real-world weaponry and geopolitics that feel unsettlingly close. For readers of Tom Clancy, Michael Crichton and Ghost Fleet.</p>
-        <p class="blurb">The English edition of <a href="/en/books/la-guerra-del-silicio/" lang="es">La guerra del silicio</a>. Paperback coming soon.</p>
+        <p class="blurb">The English edition of <a href="/en/books/la-guerra-del-silicio/" lang="es">La guerra del silicio</a>. Kindle and paperback are on Amazon. <a href="/libros/la-guerra-del-silicio/" hreflang="es" lang="es">Spanish edition</a>.</p>
         <ul class="tags"><li>Geopolitics</li><li>Rare earths</li><li>Military action</li><li>Technical thriller</li></ul>
-        <p class="compras"><a class="buy leer" href="/en/books/the-silicon-war/chapter-1/"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 4.2A2.2 2.2 0 0 1 7.2 2H19v16.2H7.2A2.2 2.2 0 0 0 5 20.4V4.2zm2.2-.4c-.6 0-1 .4-1 1V17.6c.3-.2.6-.3 1-.3H17.2V3.8H7.2zM8.2 6.6h7v1.4h-7V6.6zm0 3h7v1.4h-7V9.6z"/></svg>Read Chapter 1 free</a><a class="buy" href="https://www.amazon.com/dp/B0HV1X31J3" rel="noopener">Kindle on Amazon</a><a class="mas" href="/en/books/the-silicon-war/">See the book page</a></p>
+        <p class="compras"><a class="buy leer" href="/en/books/the-silicon-war/chapter-1/"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 4.2A2.2 2.2 0 0 1 7.2 2H19v16.2H7.2A2.2 2.2 0 0 0 5 20.4V4.2zm2.2-.4c-.6 0-1 .4-1 1V17.6c.3-.2.6-.3 1-.3H17.2V3.8H7.2zM8.2 6.6h7v1.4h-7V6.6zm0 3h7v1.4h-7V9.6z"/></svg>Read Chapter 1 free</a><a class="buy" href="https://www.amazon.com/dp/B0HV1X31J3" rel="noopener">Kindle on Amazon</a><a class="buy alt" href="https://www.amazon.com/dp/B0HV8CLWG7" rel="noopener">Paperback on Amazon</a><a class="mas" href="/en/books/the-silicon-war/">See the book page</a></p>
       </div>
     </article>
 
