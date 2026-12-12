@@ -469,6 +469,7 @@ def page(book, title, prose):
   tick();
 }})();
 </script>
+<script data-goatcounter="https://doshelenas.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
 '''
