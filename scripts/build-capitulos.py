@@ -243,6 +243,7 @@ def header(book):
         <a href="/#catalogo">Próximamente</a>
         <a href="/#autores">Autores</a>
         <a href="/guias/">Guías</a>
+        <a href="/club-lectores/">Club de Lectores</a>
         <a href="/#sello">El sello</a>'''
     else:
         brand = "/en/"
@@ -251,6 +252,7 @@ def header(book):
         <a href="/en/#catalogo">Forthcoming</a>
         <a href="/en/#autores">Authors</a>
         <a href="/guias/" hreflang="es" lang="es">Guías</a>
+        <a href="/club-lectores/" hreflang="es" lang="es">Club de Lectores</a>
         <a href="/en/#sello">The imprint</a>'''
     return f'''<header class="top">
   <div class="wrap">
@@ -313,6 +315,17 @@ def cta(book):
         <p>Este capítulo es una muestra gratuita. La novela completa está a la venta en Amazon.</p>
         {note}
         <p class="compras">{buys}{edition}{status}<a class="mas" href="../">Ver la ficha del libro</a></p>
+      </aside>'''
+
+
+def club_cta(book):
+    if book["lang"] != "es":
+        return ""
+    return '''<aside class="club-cta">
+        <p class="kicker">Club de Lectores</p>
+        <h2>¿Quieres más capítulos como este?</h2>
+        <p>Únete al Club de Lectores: avisos de lanzamiento filtrados por género, relatos exclusivos más adelante y el resto de primeros capítulos, sin spam.</p>
+        <p class="compras"><a class="buy" href="/club-lectores/">Unirme al club</a></p>
       </aside>'''
 
 
@@ -448,6 +461,7 @@ def page(book, title, prose):
 {prose}
       </div>
       {cta(book)}
+      {club_cta(book)}
     </article>
   </div>
 </section>
