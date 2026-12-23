@@ -142,3 +142,8 @@ footer a{color:#fff}
 @media(max-width:700px){.hero .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}.hero .wrap{text-align:center}.hero p.lead,.hero p.small{margin-inline:auto}.cameo{width:min(78%,320px)}.btn.ghost{margin-left:0}.ctas{display:flex;flex-direction:column;align-items:center;gap:10px}}
 @media(max-width:900px){.nav{order:2;flex-basis:100%;justify-content:flex-end}}
 @media(max-width:520px){.nav{gap:0 12px}.nav a{font-size:14px}.brand>span:not(.ci){display:none}.lang{letter-spacing:.04em;box-shadow:none}.lang a,.lang [aria-current]{padding:0 11px;min-width:42px}}
+.club-cta{margin-top:clamp(28px,4vw,48px);padding:clamp(20px,2.8vw,32px);background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px}
+.club-cta .kicker{display:block;margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.club-cta h2{font-size:clamp(26px,3.2vw,36px);margin:0 0 10px}
+.club-cta p{margin:0 0 14px;max-width:62ch;color:var(--ink)}
+.club-cta .compras{margin:0}
