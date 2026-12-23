@@ -99,3 +99,42 @@
 .club-libro h3{font-size:clamp(24px,2.8vw,32px);margin:0 0 4px}
 .club-libro .compras{margin-top:14px}
 @media(max-width:640px){.club-libro{grid-template-columns:minmax(0,1fr)}.club-libro img,.club-libro .sinportada{width:min(46%,160px)}}
+
+/* test ¿qué leer? */
+.quiz-hero h1{font-size:clamp(36px,5vw,56px);margin:4px 0 14px}
+.quiz-hero .lead2{margin:0 0 18px}
+.quiz-caja{max-width:860px;padding:clamp(22px,3vw,36px);background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:12px}
+.quiz-paso h2:focus{outline:none}
+.quiz-progreso{margin:0 0 22px}
+.quiz-progreso p{margin:0 0 8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.quiz-barra{height:6px;border-radius:999px;background:var(--pale);overflow:hidden}
+.quiz-barra span{display:block;height:100%;width:0;background:var(--accent);transition:width .35s ease}
+.quiz-paso{animation:quiz-entra .35s ease both}
+.quiz-paso h2{font-size:clamp(26px,3.2vw,36px);margin:0 0 8px}
+.quiz-paso .ayuda{margin:0 0 18px;color:var(--soft)}
+.quiz-opciones{display:grid;gap:10px;margin:0;padding:0;border:0}
+.quiz-opcion{display:block;width:100%;text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;font:inherit}
+.quiz-opcion:hover,.quiz-opcion:focus-visible{border-color:var(--blue)}
+.quiz-opcion b{display:block;font:600 20px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--deep)}
+.quiz-opcion span{display:block;margin-top:4px;font-size:14px;color:var(--soft)}
+.quiz-nav{display:flex;flex-wrap:wrap;gap:10px 12px;margin-top:20px}
+.quiz-nav button{border:0;cursor:pointer;font:inherit}
+.quiz-resultado{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:start}
+.quiz-resultado img{display:block;width:100%;height:auto;border-radius:3px 6px 6px 3px;box-shadow:0 24px 40px -16px rgba(10,20,50,.6)}
+.quiz-resultado h2{font-size:clamp(30px,3.6vw,42px);margin:4px 0 6px}
+.quiz-porque{margin:16px 0 0;max-width:58ch}
+.quiz-porque b{display:block;margin:0 0 6px;font:600 22px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--deep)}
+.quiz-otras{margin-top:clamp(28px,4vw,44px)}
+.quiz-otras h2{font-size:clamp(26px,3.2vw,36px);margin:0 0 16px}
+.quiz-acciones-sec{display:flex;flex-wrap:wrap;gap:10px 12px;margin-top:22px}
+.quiz-acciones-sec button{border:0;cursor:pointer;font:inherit}
+.quiz-copia{margin:10px 0 0;font-size:14px;color:var(--soft)}
+.quiz-proximos{margin-top:clamp(28px,4vw,44px);padding:clamp(18px,2.4vw,28px);background:var(--pale);border:1px solid var(--line);border-radius:12px}
+.quiz-proximos h2{font-size:clamp(24px,3vw,32px);margin:0 0 10px}
+.quiz-proximos p{margin:0 0 10px;max-width:62ch}
+.quiz-proximos ul{margin:0;padding-left:1.2em}
+.quiz-proximos li{margin:0 0 6px}
+.quiz-noscript{margin-top:22px}
+@keyframes quiz-entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.quiz-paso{animation:none}.quiz-barra span{transition:none}}
+@media(max-width:700px){.quiz-resultado{grid-template-columns:minmax(0,1fr)}.quiz-resultado .fcover{width:min(70%,240px);margin:0 auto}}
