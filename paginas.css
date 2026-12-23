@@ -18,6 +18,23 @@
 .titulo2{font-size:clamp(28px,3.4vw,40px);margin:0 0 18px}
 @media(max-width:760px){.ficha{grid-template-columns:minmax(0,1fr)}.ficha .fcover,.ficha .sinportada{width:min(70%,280px);margin:0 auto}.retrato{margin:0 auto;display:block;max-width:240px}}
 
+/* guías de lectura */
+.guia{max-width:72ch}
+.guia h1{font-size:clamp(36px,5vw,56px);margin:4px 0 14px}
+.guia h2{font-size:clamp(28px,3.4vw,40px);margin:clamp(28px,4vw,44px) 0 14px}
+.guia p,.guia li{max-width:68ch}
+.guia p{margin:0 0 16px}
+.guia ul,.guia ol{margin:0 0 18px;padding-left:1.2em}
+.guia li{margin:0 0 8px}
+.guia .lead2{margin:0 0 22px}
+.guia-indice{display:grid;gap:18px}
+.guia-card{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:10px;padding:clamp(20px,2.6vw,32px)}
+.guia-card h2,.guia-card h3{font-size:clamp(26px,3vw,34px);margin:0 0 8px}
+.guia-card p{margin:0 0 12px;color:var(--ink)}
+.guia-card .meta{margin:0 0 8px}
+.guia-nav{display:flex;flex-wrap:wrap;gap:10px 12px;margin-top:28px}
+.guia-libro{margin-top:clamp(28px,4vw,48px)}
+
 /* lectura de capítulo */
 .read-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:6;pointer-events:none;background:color-mix(in srgb,var(--line) 65%,transparent)}
 .read-progress span{display:block;height:100%;width:0;background:var(--accent)}
