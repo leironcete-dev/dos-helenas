@@ -242,6 +242,7 @@ def header(book):
         links = '''<a href="/#novedades">Novedades</a>
         <a href="/#catalogo">Próximamente</a>
         <a href="/#autores">Autores</a>
+        <a href="/guias/">Guías</a>
         <a href="/#sello">El sello</a>'''
     else:
         brand = "/en/"
@@ -249,6 +250,7 @@ def header(book):
         links = '''<a href="/en/#novedades">New titles</a>
         <a href="/en/#catalogo">Forthcoming</a>
         <a href="/en/#autores">Authors</a>
+        <a href="/guias/" hreflang="es" lang="es">Guías</a>
         <a href="/en/#sello">The imprint</a>'''
     return f'''<header class="top">
   <div class="wrap">
