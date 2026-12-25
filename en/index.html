@@ -662,27 +662,28 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;color:va
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
 .card{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-height:100%}
 .card[hidden]{display:none!important}
-.cover-btn{border:0;background:transparent;padding:18px 18px 0;cursor:pointer;display:flex;justify-content:center}
-.cover-btn .book3d{width:min(72%,210px);transform:perspective(800px) rotateY(-10deg)}
+.cover-btn{border:0;background:transparent;padding:18px 18px 0;cursor:pointer;display:flex;justify-content:center;width:100%;text-align:center}
+.cover-wrap{position:relative;margin-inline:auto;width:min(72%,210px)}
+.cover-btn .book3d{width:100%;aspect-ratio:2/3;transform:perspective(800px) rotateY(-8deg);transform-origin:center center}
+.cover-btn .book3d img,.cover-btn .ph-cover{width:100%;height:100%;object-fit:cover;aspect-ratio:2/3}
 .card:hover .book3d{transform:perspective(800px) rotateY(-4deg) translateY(-8px)}
 .ph-cover{aspect-ratio:2/3;background:linear-gradient(160deg,#1C3163,#0E1830);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;color:#fff;gap:8px}
-.ph-cover img{width:54px;height:54px;border-radius:50%;background:#fff;object-fit:cover}
+.ph-cover img,.cover-btn .ph-cover img{width:54px;height:54px;border-radius:50%;background:#fff;object-fit:cover;aspect-ratio:auto}
 .ph-cover .t{font:600 20px/1.15 "Cormorant Garamond",serif}
 .ph-cover .a{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#D6DFF0}
 .badge{position:absolute;top:10px;right:10px;background:var(--accent);color:#1A1020;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:999px}
-.cover-wrap{position:relative}
 .body{display:flex;flex-direction:column;gap:6px;padding:14px 16px 16px;flex:1}
-.genre{margin:0;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-.card h3{font-size:26px}
+.genre{margin:0;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);min-height:2.4em}
+.card h3{font-size:26px;min-height:2.3em}
 .card h3 a{color:inherit;text-decoration:none}
 .byline{margin:0;color:var(--blue);font-weight:600;font-size:14px}
 .byline a{color:inherit}
-.hook{margin:0;color:var(--soft);font-size:14.5px;flex:1}
-.actions{display:flex;flex-direction:column;gap:8px;margin-top:auto;padding-top:8px}
-.actions .btn{width:100%}
-.row{display:flex;flex-wrap:wrap;gap:8px}
-.row .btn,.row .soon{flex:1 1 7.5rem;min-width:0;white-space:normal;text-align:center;line-height:1.2;padding-inline:10px}
-.soon{display:inline-flex;align-items:center;justify-content:center;min-height:46px;border-radius:999px;border:1px dashed var(--line);color:var(--soft);font-weight:700;font-size:13px}
+.hook{margin:0;color:var(--soft);font-size:14.5px;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:4.35em}
+.actions{display:flex;flex-direction:column;gap:6px;margin-top:auto;padding-top:8px}
+.actions .btn-read{width:100%}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;align-items:stretch}
+.row .btn,.row .soon{width:auto;min-width:0;min-height:38px;font-size:.78rem;padding:0 6px;white-space:nowrap;text-align:center;line-height:1.15}
+.soon{display:inline-flex;align-items:center;justify-content:center;min-height:38px;border-radius:999px;border:1px dashed var(--line);color:var(--soft);font-weight:700;font-size:.78rem}
 .note{margin-top:22px;padding:16px 18px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;background:var(--paper)}
 .note p{margin:0 0 8px}
 .note p:last-child{margin:0}
@@ -759,13 +760,15 @@ body.modal-open{overflow:hidden}
   .book3d{width:min(68%,240px)}
   .authors,.guides,.points{grid-template-columns:repeat(2,minmax(0,1fr))}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .cover-btn .book3d{width:min(78%,160px)}
-  .card h3{font-size:20px}
+  .cover-wrap{width:min(78%,160px)}
+  .card h3{font-size:20px;min-height:2.4em}
   .hook{font-size:13px}
-  .row .btn,.row .soon{flex:1 1 100%;}
+  .row .btn,.row .soon{font-size:.72rem;padding:0 4px}
   .actions .btn{font-size:13px;padding-inline:8px}
 }
 @media (max-width:560px){
+  .grid{grid-template-columns:minmax(0,1fr);gap:14px}
+  .cover-wrap{width:min(62%,190px)}
   .authors,.guides,.points{grid-template-columns:minmax(0,1fr)}
   .author{grid-template-columns:60px minmax(0,1fr)}
   .author img{width:60px;height:60px}
