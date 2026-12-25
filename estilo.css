@@ -6,8 +6,8 @@
 --field:light-dark(#3D5E9C,#1C3163);
 --pale:light-dark(#E6ECF6,#1A2A50);
 --ink:light-dark(#1B2236,#E7ECF6);
---soft:light-dark(#4F5B75,#AEB9D2);
---line:light-dark(#C9D4E8,#2C3F6E);
+--soft:light-dark(#4F5B75,#9BA8C4);
+--line:light-dark(#C9D4E8,#23335A);
 --accent:light-dark(#8A2438,#E58A9C)}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
