@@ -33,7 +33,10 @@
  "@context": "https://schema.org",
  "@graph": [
   {
-   "@type": ["Organization", "Publisher"],
+   "@type": [
+    "Organization",
+    "Publisher"
+   ],
    "@id": "https://doshelenas.com/#editorial",
    "name": "Dos Helenas",
    "alternateName": "Editorial Dos Helenas",
@@ -435,6 +438,7 @@
     "@id": "https://doshelenas.com/#editorial"
    },
    "inLanguage": "es",
+   "image": "https://doshelenas.com/navidad-en-valle-nevado.jpg",
    "genre": [
     "Romance contemporáneo acogedor (cozy)"
    ],
@@ -606,15 +610,169 @@ footer a{color:#fff}
 .club-cta p{margin:0 0 14px;max-width:62ch;color:var(--ink)}
 .club-cta .compras{margin:0}
 </style>
+<style>/* ===== GB-174: portada rediseñada (libros en filas). Solo en index.html y en/index.html ===== */
+html{scroll-padding-top:110px}
+.rd-wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+
+/* cabecera compacta */
+.rd-top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.rd-top .rd-wrap{display:flex;align-items:center;gap:8px 20px;min-height:60px;padding-block:6px}
+.rd-brand{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;color:var(--deep);font:600 23px/1 "Cormorant Garamond",Georgia,serif;white-space:nowrap}
+.rd-nav{display:flex;align-items:center;gap:2px 4px}
+.rd-nav a{flex:none}
+.rd-nav a{text-decoration:none;color:var(--soft);font-size:14.5px;font-weight:500;padding:8px 10px;border-radius:8px;white-space:nowrap}
+.rd-nav a:hover{color:var(--deep);background:var(--pale)}
+.rd-top .lang{margin:0}
+
+/* hero compacto */
+.rd-hero{background:var(--field);color:#fff;position:relative;overflow:hidden;padding:clamp(22px,3vw,38px) 0}
+.rd-hero::before{content:"";position:absolute;inset:10px;border:1px solid rgba(255,255,255,.35);border-radius:6px;pointer-events:none}
+.rd-hero .rd-wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center;position:relative}
+.rd-cameo{width:clamp(96px,11vw,150px);aspect-ratio:1;border-radius:50%;background:#fff;padding:6%;box-shadow:0 0 0 6px rgba(255,255,255,.12),0 18px 36px -16px rgba(0,0,0,.55);display:grid;place-items:center;overflow:hidden}
+.rd-cameo .ci{width:100%;aspect-ratio:1}
+.rd-kicker{margin:0 0 6px;font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#D6DFF0}
+.rd-hero h1{color:#fff;font-size:clamp(38px,4.6vw,60px);font-weight:600;letter-spacing:.01em}
+.rd-hero .rd-lead{font:italic 500 clamp(19px,1.8vw,24px)/1.3 "Cormorant Garamond",Georgia,serif;margin:8px 0 6px;color:#EEF2FA}
+.rd-hero .rd-small{margin:0 0 16px;color:#D6DFF0;font-size:15px;max-width:70ch}
+.rd-ctas{display:flex;flex-wrap:wrap;gap:10px}
+.rd-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:#fff;color:#1A2E5C;text-decoration:none;font-weight:600;font-size:15px;border:1.5px solid #fff}
+.rd-btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.rd-btn.ghost:hover{background:rgba(255,255,255,.12)}
+
+/* secciones */
+.rd-sec{padding:clamp(28px,3.6vw,48px) 0}
+.rd-sec.alt{background:var(--pale)}
+.rd-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;margin:0 0 16px}
+.rd-head h2{font-size:clamp(30px,3.2vw,40px)}
+.rd-head p{margin:0;color:var(--soft);font-size:15px}
+.rd-head .rd-count{font-weight:600;color:var(--blue)}
+
+/* filtros */
+.rd-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.rd-filters[hidden]{display:none}
+.rd-filters button{font:500 14px/1 "Libre Franklin",system-ui,sans-serif;color:var(--deep);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:0 15px;min-height:38px;cursor:pointer}
+.rd-filters button:hover{border-color:var(--blue)}
+.rd-filters button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--paper)}
+.rd-filters .n{opacity:.7;font-size:12px;margin-left:4px}
+
+/* rejilla de libros */
+.rd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.8vw,24px)}
+@media(min-width:760px){.rd-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1100px){.rd-grid.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}.rd-grid.cols4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.rd-card{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:box-shadow .2s,transform .2s}
+@media(hover:hover){.rd-card:hover{box-shadow:0 14px 30px -18px rgba(26,46,92,.45);transform:translateY(-2px)}}
+.rd-card[hidden]{display:none}
+.rd-cover{position:relative;display:block;aspect-ratio:2/3;background:var(--pale);overflow:hidden}
+.rd-cover img{display:block;width:100%;height:100%;object-fit:cover}
+.rd-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;height:100%;padding:14px;background:linear-gradient(160deg,#3D5E9C,#1A2E5C);color:#fff;position:relative}
+.rd-ph::before{content:"";position:absolute;inset:9px;border:1px solid rgba(255,255,255,.45);border-radius:4px}
+.rd-ph .ci{width:42%;aspect-ratio:1;border-radius:50%;background-color:#fff;border:3px solid #fff}
+.rd-ph .t{font:600 clamp(18px,1.8vw,24px)/1.1 "Cormorant Garamond",Georgia,serif;position:relative}
+.rd-ph .a{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#D6DFF0;position:relative}
+.rd-badge{position:absolute;top:10px;left:10px;background:var(--accent);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;border-radius:6px}
+.rd-lang{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.92);color:#1A2E5C;font-size:11.5px;font-weight:700;letter-spacing:.06em;padding:4px 8px;border-radius:6px}
+.rd-body{display:flex;flex-direction:column;flex:1;padding:14px 14px 16px}
+.rd-genre{margin:0 0 4px;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.rd-card h3{font-size:clamp(21px,1.7vw,25px);line-height:1.08;margin:0 0 3px}
+.rd-card h3 a{color:inherit;text-decoration:none}
+.rd-card h3 a:hover{text-decoration:underline;text-underline-offset:3px}
+.rd-by{margin:0 0 8px;font-size:14px;color:var(--soft)}
+.rd-by a{color:var(--blue);text-decoration:none;font-weight:500}
+.rd-by a:hover{text-decoration:underline}
+.rd-hook{margin:0 0 12px;font-size:14.5px;line-height:1.45;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.rd-actions{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.rd-read{display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 10px;border-radius:9px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:14.5px}
+.rd-read:hover{filter:brightness(1.08)}
+.rd-read svg{flex:none}
+.rd-row{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;font-size:13.5px;margin:0}
+.rd-amz{display:inline-flex;flex-wrap:wrap;gap:4px 8px}
+.rd-amz a{display:inline-flex;align-items:center;min-height:32px;padding:0 11px;border-radius:999px;border:1px solid var(--blue);color:var(--blue);text-decoration:none;font-weight:600;font-size:13px}
+.rd-amz a:hover{background:var(--pale)}
+.rd-ficha{color:var(--soft);text-decoration:none;font-weight:500;white-space:nowrap}
+.rd-ficha:hover{color:var(--deep);text-decoration:underline}
+.rd-soon{font-size:13px;color:var(--soft);font-style:italic}
+.rd-empty{margin:10px 0 0;color:var(--soft)}
+.rd-empty[hidden]{display:none}
+
+/* nota edición inglesa */
+.rd-note{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;margin:20px 0 0;padding:12px 16px;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;font-size:14.5px}
+.rd-note p{margin:0}
+.rd-note .links{display:flex;flex-wrap:wrap;gap:8px 14px}
+.rd-note .links a{font-weight:600;text-decoration:none}
+.rd-note .links a:hover{text-decoration:underline}
+
+/* autores */
+.rd-authors{display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:12px}
+@media(min-width:640px){.rd-authors{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){.rd-authors{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rd-author{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px}
+.rd-author img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid var(--line);background:#fff}
+.rd-author h3{font-size:23px;margin:0}
+.rd-author h3 a{color:inherit;text-decoration:none}
+.rd-author h3 a:hover{text-decoration:underline}
+.rd-author .g{margin:1px 0 6px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.rd-author .b{margin:0 0 6px;font-size:14px;line-height:1.45;color:var(--ink)}
+.rd-author .w{margin:0;font-size:13.5px;color:var(--soft)}
+.rd-author .more{font-size:13.5px;font-weight:600;text-decoration:none}
+.rd-author .more:hover{text-decoration:underline}
+
+/* sello */
+.rd-about{display:grid;grid-template-columns:minmax(0,1fr);gap:18px 36px;align-items:center}
+@media(min-width:860px){.rd-about{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.rd-about h2{font-size:clamp(28px,3vw,36px);margin:0 0 10px}
+.rd-about p{margin:0 0 10px;font-size:15px}
+.rd-points{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rd-points li{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;color:var(--soft)}
+.rd-points b{display:block;color:var(--deep);font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;font-weight:600}
+
+/* banners club / test */
+.rd-banners{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media(min-width:860px){.rd-banners.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rd-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:18px 20px}
+.rd-banner .k{display:block;margin:0 0 2px;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.rd-banner h2{font-size:clamp(24px,2.4vw,30px);margin:0 0 4px}
+.rd-banner p{margin:0;font-size:14.5px;color:var(--ink);max-width:52ch}
+.rd-banner .txt{flex:1 1 260px}
+.rd-banner .go{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--blue);color:var(--paper);text-decoration:none;font-weight:600;font-size:14.5px;white-space:nowrap}
+
+/* pie compacto */
+footer.rd-foot{padding:22px max(4vw,16px)}
+
+/* móvil */
+@media(max-width:860px){
+ .rd-top .rd-wrap{flex-wrap:wrap;gap:0 10px;padding-block:6px 0}
+ .rd-nav{order:3;flex-basis:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-inline:calc(-1*max(4vw,16px));padding:0 max(4vw,16px) 4px}
+ .rd-nav::-webkit-scrollbar{display:none}
+ .rd-nav a{padding:8px 9px}
+}
+@media(max-width:600px){
+ .rd-hero .rd-wrap{grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center}
+ .rd-cameo{width:84px}
+ .rd-ctas{justify-content:center}
+ .rd-hero .rd-small{font-size:14px}
+ .rd-body{padding:10px 10px 12px}
+ .rd-card h3{font-size:19px}
+ .rd-genre{font-size:10.5px;letter-spacing:.06em}
+ .rd-hook{font-size:13px}
+ .rd-read{font-size:13px;min-height:40px;padding:0 6px;gap:5px}
+ .rd-row{justify-content:center;gap:4px 8px}
+ .rd-amz{justify-content:center}
+ .rd-amz a{font-size:12px;padding:0 9px}
+ .rd-by{font-size:13px}
+ .rd-filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(4vw,16px));padding-inline:max(4vw,16px)}
+ .rd-filters::-webkit-scrollbar{display:none}
+ .rd-filters button{flex:none}
+ .rd-author{grid-template-columns:60px minmax(0,1fr);gap:12px}
+ .rd-author img{width:60px;height:60px}
+}
+</style>
 </head>
 <body>
-
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#inicio"><span class="ci mini" aria-hidden="true"></span><span>Dos Helenas</span></a>
-    <div class="bar">
-    <nav class="nav" aria-label="Secciones">
-      <a href="#novedades">Novedades</a>
+<header class="rd-top">
+  <div class="rd-wrap">
+    <a class="rd-brand" href="#inicio"><span class="ci mini" aria-hidden="true"></span><span>Dos Helenas</span></a>
+    <nav class="rd-nav" aria-label="Secciones">
+      <a href="#novedades">Libros</a>
       <a href="#catalogo">Próximamente</a>
       <a href="#autores">Autores</a>
       <a href="/que-leer/">¿Qué leer?</a>
@@ -622,294 +780,315 @@ footer a{color:#fff}
       <a href="/club-lectores/">Club de Lectores</a>
       <a href="#sello">El sello</a>
     </nav>
-      <nav class="lang" aria-label="Idioma">
-        <span lang="es" aria-current="page">ES</span>
-        <span class="langsep" aria-hidden="true">|</span>
-        <a href="/en/" hreflang="en" lang="en" aria-label="English">EN</a>
-      </nav>
-    </div>
+    <nav class="lang" aria-label="Idioma">
+      <span lang="es" aria-current="page">ES</span>
+      <span class="langsep" aria-hidden="true">|</span>
+      <a href="/en/" hreflang="en" lang="en" aria-label="English">EN</a>
+    </nav>
   </div>
 </header>
 
-
 <main>
-<section class="hero" id="inicio">
-  <div class="wrap">
-    <div class="cameo"><span class="ci big" role="img" aria-label="Sello de Dos Helenas: dos camafeos de perfil enfrentados en azul porcelana"></span></div>
+<section class="rd-hero" id="inicio">
+  <div class="rd-wrap">
+    <div class="rd-cameo"><span class="ci big" role="img" aria-label="Sello de Dos Helenas: dos camafeos de perfil enfrentados en azul porcelana"></span></div>
     <div>
+      <p class="rd-kicker">Editorial de autores virtuales</p>
       <h1>Dos Helenas</h1>
-      <p class="lead">Novelas de género para leer con el pulso acelerado o con una sonrisa cervantina.</p>
-      <p class="small">Somos una editorial independiente que publica en español y en inglés. Nuestros autores son autores virtuales: firmas propias del sello, cada una con su voz, su estética y su género.</p>
-      <div class="ctas">
-        <a class="btn" href="#novedades">Ver el catálogo</a>
-        <a class="btn ghost" href="/que-leer/">¿Qué leer?</a>
-        <a class="btn ghost" href="#autores">Conocer a los autores</a>
+      <p class="rd-lead">Novelas de género para leer con el pulso acelerado o con una sonrisa cervantina.</p>
+      <p class="rd-small">Editorial independiente en español y en inglés. Nuestros autores son autores virtuales: firmas propias del sello, cada una con su voz, su estética y su género.</p>
+      <div class="rd-ctas">
+        <a class="rd-btn" href="#novedades">Explorar catálogo</a>
+        <a class="rd-btn ghost" href="/libros/la-guerra-del-silicio/capitulo-1/">Leer un capítulo gratis</a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band" id="novedades">
-  <div class="wrap">
-    <div class="head">
-      <h2>Ya a la venta</h2>
-      <p>Nuestros libros, disponibles en Amazon.</p>
+<section class="rd-sec" id="novedades" aria-labelledby="rd-h-libros">
+  <div class="rd-wrap">
+    <div class="rd-head">
+      <h2 id="rd-h-libros">Libros · Ya a la venta</h2>
+      <p><span class="rd-count">6 libros</span> disponibles en Amazon · el capítulo 1 de cada uno se lee gratis</p>
     </div>
-    <aside class="langnote">
-      <div>
-        <p class="kicker">Edición en inglés · <span lang="en">English edition</span></p>
-        <p>Dos Helenas también publica en inglés. <a href="/en/books/the-silicon-war/" hreflang="en" lang="en">The Silicon War: The Awakening of ARES</a> es la edición inglesa de <em>La guerra del silicio</em>, ya a la venta en Kindle y tapa blanda.</p>
-      </div>
-      <p class="compras">
-        <a class="buy" href="/en/" hreflang="en" lang="en">Sitio en inglés</a>
-        <a class="buy alt" href="/en/books/the-silicon-war/" hreflang="en" lang="en">The Silicon War</a>
-      </p>
+    <div class="rd-filters" role="group" aria-label="Filtrar libros por género" hidden>
+      <button type="button" data-filter="all" aria-pressed="true">Todos<span class="n">9</span></button>
+      <button type="button" data-filter="thriller" aria-pressed="false">Thriller<span class="n">3</span></button>
+      <button type="button" data-filter="historico" aria-pressed="false">Histórico<span class="n">2</span></button>
+      <button type="button" data-filter="fantasia" aria-pressed="false">Fantasía<span class="n">3</span></button>
+      <button type="button" data-filter="romance" aria-pressed="false">Romance<span class="n">3</span></button>
+      <button type="button" data-filter="terror" aria-pressed="false">Terror<span class="n">1</span></button>
+      <button type="button" data-filter="ensayo" aria-pressed="false">Ensayo<span class="n">1</span></button>
+    </div>
+    <div class="rd-grid cols3">
+      <article class="rd-card" data-genres="thriller">
+        <a class="rd-cover" href="https://www.amazon.es/dp/B0HT92RZKM" rel="noopener" tabindex="-1" aria-hidden="true"><img src="guerra-del-silicio.jpg" alt="Portada de La guerra del silicio, de Jaxen Kross" width="480" height="715" decoding="async"></a>
+        <div class="rd-body">
+          <p class="rd-genre">Tecno-thriller militar</p>
+          <h3><a href="/libros/la-guerra-del-silicio/">La guerra del silicio</a></h3>
+          <p class="rd-by">de <a href="/autores/jaxen-kross/">Jaxen Kross</a></p>
+          <p class="rd-hook">La guerra no empezó con un disparo. Empezó con un mineral.</p>
+          <div class="rd-actions">
+            <a class="rd-read" href="/libros/la-guerra-del-silicio/capitulo-1/"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 4.2A2.2 2.2 0 0 1 7.2 2H19v16.2H7.2A2.2 2.2 0 0 0 5 20.4V4.2zm2.2-.4c-.6 0-1 .4-1 1V17.6c.3-.2.6-.3 1-.3H17.2V3.8H7.2zM8.2 6.6h7v1.4h-7V6.6zm0 3h7v1.4h-7V9.6z"/></svg>Leer cap. 1 gratis</a>
+            <p class="rd-row"><span class="rd-amz"><a href="https://www.amazon.es/dp/B0HT92RZKM" rel="noopener">Amazon</a></span><a class="rd-ficha" href="/libros/la-guerra-del-silicio/">Ver ficha →</a></p>
+            <p class="rd-row"><span class="rd-soon" style="font-style:normal">En inglés: <a href="/en/books/the-silicon-war/" hreflang="en" lang="en">The Silicon War: The Awakening of ARES</a></span></p>
+          </div>
+        </div>
+      </article>
+      <article class="rd-card" data-genres="historico fantasia">
+        <a class="rd-cover" href="https://www.amazon.es/dp/B0HTRBVSYM" rel="noopener" tabindex="-1" aria-hidden="true"><img src="quijote-en-el-tiempo.jpg" alt="Portada de El Quijote en el tiempo I, de Don Álvaro de Mendoza" width="480" height="720" decoding="async"></a>
+        <div class="rd-body">
+          <p class="rd-genre">Novela cervantina</p>
+          <h3><a href="/libros/el-quijote-en-el-tiempo-i/">El Quijote en el tiempo I</a></h3>
+          <p class="rd-by">de <a href="/autores/don-alvaro-de-mendoza/">Don Álvaro de Mendoza</a></p>
+          <p class="rd-hook">Hay secretos que el tiempo se niega a enterrar.</p>
+          <div class="rd-actions">
+            <a class="rd-read" href="/libros/el-quijote-en-el-tiempo-i/capitulo-1/"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 4.2A2.2 2.2 0 0 1 7.2 2H19v16.2H7.2A2.2 2.2 0 0 0 5 20.4V4.2zm2.2-.4c-.6 0-1 .4-1 1V17.6c.3-.2.6-.3 1-.3H17.2V3.8H7.2zM8.2 6.6h7v1.4h-7V6.6zm0 3h7v1.4h-7V9.6z"/></svg>Leer cap. 1 gratis</a>
+            <p class="rd-row"><span class="rd-amz"><a href="https://www.amazon.es/dp/B0HTRBVSYM" rel="noopener">Amazon</a></span><a class="rd-ficha" href="/libros/el-quijote-en-el-tiempo-i/">Ver ficha →</a></p>
+          </div>
+        </div>
+      </article>
+      <article class="rd-card" data-genres="romance fantasia">
+        <a class="rd-cover" href="https://www.amazon.es/dp/B0HTX6PVXS" rel="noopener" tabindex="-1" aria-hidden="true"><img src="el-alfa-que-me-condeno.jpg" alt="Portada de El Alfa que me condenó, de Valeria Nox" width="480" height="768" decoding="async"></a>
+        <div class="rd-body">
+          <p class="rd-genre">Romance paranormal · Dark romance</p>
+          <h3><a href="/libros/el-alfa-que-me-condeno/">El Alfa que me condenó</a></h3>
+          <p class="rd-by">de <a href="/autores/valeria-nox/">Valeria Nox</a></p>
+          <p class="rd-hook">Un vínculo sagrado no se rompe sin dejar heridas.</p>
+          <div class="rd-actions">
+            <a class="rd-read" href="/libros/el-alfa-que-me-condeno/capitulo-1/"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 4.2A2.2 2.2 0 0 1 7.2 2H19v16.2H7.2A2.2 2.2 0 0 0 5 20.4V4.2zm2.2-.4c-.6 0-1 .4-1 1V17.6c.3-.2.6-.3 1-.3H17.2V3.8H7.2zM8.2 6.6h7v1.4h-7V6.6zm0 3h7v1.4h-7V9.6z"/></svg>Leer cap. 1 gratis</a>
+            <p class="rd-row"><span class="rd-amz"><a href="https://www.amazon.es/dp/B0HTX6PVXS" rel="noopener">Kindle</a><a href="https://www.amazon.es/dp/B0HTXSB644" rel="noopener">Tapa blanda</a></span><a class="rd-ficha" href="/libros/el-alfa-que-me-condeno/">Ver ficha →</a></p>
+          </div>
+        </div>
+      </article>
+      <article class="rd-card" data-genres="terror historico">
+        <a class="rd-cover" href="https://www.amazon.es/dp/B0HTKH4MNM" rel="noopener" tabindex="-1" aria-hidden="true"><img src="el-eco-de-los-abismos.jpg" alt="Portada de El eco de los abismos, de Edmund Hargreaves" width="480" height="768" loading="lazy" decoding="async"></a>
+        <div class="rd-body">
+          <p class="rd-genre">Terror · Horror cósmico histórico</p>
+          <h3><a href="/libros/el-eco-de-los-abismos/">El eco de los abismos</a></h3>
+          <p class="rd-by">de <a href="/autores/edmund-hargreaves/">Edmund Hargreaves</a></p>
+          <p class="rd-hook">En la Europa de finales del siglo XIX, un erudito descubre un manuscrito que describe una entidad dormida bajo el permafrost.</p>
+          <div class="rd-actions">
+            <a class="rd-read" href="/libros/el-eco-de-los-abismos/capitulo-1/"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 4.2A2.2 2.2 0 0 1 7.2 2H19v16.2H7.2A2.2 2.2 0 0 0 5 20.4V4.2zm2.2-.4c-.6 0-1 .4-1 1V17.6c.3-.2.6-.3 1-.3H17.2V3.8H7.2zM8.2 6.6h7v1.4h-7V6.6zm0 3h7v1.4h-7V9.6z"/></svg>Leer cap. 1 gratis</a>
+            <p class="rd-row"><span class="rd-amz"><a href="https://www.amazon.es/dp/B0HTKH4MNM" rel="noopener">Kindle</a><a href="https://www.amazon.es/dp/B0HVTSR78F" rel="noopener">Tapa blanda</a></span><a class="rd-ficha" href="/libros/el-eco-de-los-abismos/">Ver ficha →</a></p>
+          </div>
+        </div>
+      </article>
+      <article class="rd-card" data-genres="ensayo">
+        <a class="rd-cover" href="https://www.amazon.es/dp/B0HVP19N8J" rel="noopener" tabindex="-1" aria-hidden="true"><img src="el-camino-del-silencio-estrategico.jpg" alt="Portada de El Camino del Silencio Estratégico, de Zaleos Draken" width="480" height="768" loading="lazy" decoding="async"></a>
+        <div class="rd-body">
+          <p class="rd-genre">Tratado de aforismos</p>
+          <h3><a href="/libros/el-camino-del-silencio-estrategico/">El Camino del Silencio Estratégico</a></h3>
+          <p class="rd-by">de <a href="/autores/zaleos-draken/">Zaleos Draken</a></p>
+          <p class="rd-hook">Una llave maestra para descifrar el poder y la naturaleza humana a través de sentencias lapidarias.</p>
+          <div class="rd-actions">
+            <a class="rd-read" href="/libros/el-camino-del-silencio-estrategico/capitulo-1/"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 4.2A2.2 2.2 0 0 1 7.2 2H19v16.2H7.2A2.2 2.2 0 0 0 5 20.4V4.2zm2.2-.4c-.6 0-1 .4-1 1V17.6c.3-.2.6-.3 1-.3H17.2V3.8H7.2zM8.2 6.6h7v1.4h-7V6.6zm0 3h7v1.4h-7V9.6z"/></svg>Leer cap. 1 gratis</a>
+            <p class="rd-row"><span class="rd-amz"><a href="https://www.amazon.es/dp/B0HVP19N8J" rel="noopener">Kindle</a><a href="https://www.amazon.es/dp/B0HWBN5P87" rel="noopener">Tapa blanda</a></span><a class="rd-ficha" href="/libros/el-camino-del-silencio-estrategico/">Ver ficha →</a></p>
+          </div>
+        </div>
+      </article>
+      <article class="rd-card" data-genres="thriller">
+        <a class="rd-cover" href="https://www.amazon.es/dp/B0HWHQJGYG" rel="noopener" tabindex="-1" aria-hidden="true"><img src="la-sombra-del-circulo-dorado.jpg" alt="Portada de La Sombra del Círculo Dorado, de Elara Voss" width="640" height="989" loading="lazy" decoding="async"></a>
+        <div class="rd-body">
+          <p class="rd-genre">Thriller doméstico</p>
+          <h3><a href="/libros/la-sombra-del-circulo-dorado/">La Sombra del Círculo Dorado</a></h3>
+          <p class="rd-by">de <a href="/autores/elara-voss/">Elara Voss</a></p>
+          <p class="rd-hook">La claustrofobia de una mentira perfecta que se desmorona desde dentro.</p>
+          <div class="rd-actions">
+            <a class="rd-read" href="/libros/la-sombra-del-circulo-dorado/capitulo-1/"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 4.2A2.2 2.2 0 0 1 7.2 2H19v16.2H7.2A2.2 2.2 0 0 0 5 20.4V4.2zm2.2-.4c-.6 0-1 .4-1 1V17.6c.3-.2.6-.3 1-.3H17.2V3.8H7.2zM8.2 6.6h7v1.4h-7V6.6zm0 3h7v1.4h-7V9.6z"/></svg>Leer cap. 1 gratis</a>
+            <p class="rd-row"><span class="rd-amz"><a href="https://www.amazon.es/dp/B0HWHQJGYG" rel="noopener">Kindle</a><a href="https://www.amazon.es/dp/B0HWHTG2CF" rel="noopener">Tapa blanda</a></span><a class="rd-ficha" href="/libros/la-sombra-del-circulo-dorado/">Ver ficha →</a></p>
+          </div>
+        </div>
+      </article>
+    </div>
+    <aside class="rd-note">
+      <p><strong>Edición en inglés · <span lang="en">English edition</span>:</strong> <a href="/en/books/the-silicon-war/" hreflang="en" lang="en">The Silicon War: The Awakening of ARES</a> es la edición inglesa de <em>La guerra del silicio</em>, ya a la venta en Kindle y tapa blanda.</p>
+      <p class="links"><a href="/en/" hreflang="en" lang="en">Sitio en inglés</a><a href="/en/books/the-silicon-war/" hreflang="en" lang="en">The Silicon War</a></p>
     </aside>
-    <article class="feature">
-      <a class="fcover" href="https://www.amazon.es/dp/B0HT92RZKM" rel="noopener"><img src="guerra-del-silicio.jpg" alt="Portada de La guerra del silicio, de Jaxen Kross" width="480" height="715" loading="lazy"></a>
-      <div>
-        <p class="meta">Tecno-thriller militar · Trilogía del Silicio, libro 1</p>
-        <h3><a class="hl" href="/libros/la-guerra-del-silicio/">La guerra del silicio</a></h3>
-        <p class="by">Jaxen Kross</p>
-        <p class="blurb lead2">La guerra no empezó con un disparo. Empezó con un mineral.</p>
-        <p class="blurb">Cuando las tierras raras se convierten en el recurso más codiciado del planeta, Washington, Moscú y Pekín dejan de negociar. Las minas del Congo arden, los satélites caen y los mercados se desploman en minutos. Julian Vane, asesor de Seguridad Nacional, intenta frenar una escalada que ya nadie controla, mientras en la selva el capitán Marcus Thorne aprende que un solo error de cálculo puede costar ciudades enteras.</p>
-        <p class="blurb">Tres potencias. Un solo recurso. Una guerra decidida a la velocidad de las máquinas.</p>
-        <ul class="tags"><li>Geopolítica</li><li>Tierras raras</li><li>Acción militar</li><li>Thriller técnico</li></ul>
-        <p class="blurb">Edición en inglés: <a href="/en/books/the-silicon-war/" hreflang="en" lang="en">The Silicon War: The Awakening of ARES</a>.</p>
-        <p class="acciones"><a class="buy leer" href="/libros/la-guerra-del-silicio/capitulo-1/"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 4.2A2.2 2.2 0 0 1 7.2 2H19v16.2H7.2A2.2 2.2 0 0 0 5 20.4V4.2zm2.2-.4c-.6 0-1 .4-1 1V17.6c.3-.2.6-.3 1-.3H17.2V3.8H7.2zM8.2 6.6h7v1.4h-7V6.6zm0 3h7v1.4h-7V9.6z"/></svg>Leer capítulo 1 gratis</a><a class="buy" href="https://www.amazon.es/dp/B0HT92RZKM" rel="noopener">Comprar en Amazon</a><a class="mas" href="/libros/la-guerra-del-silicio/">Ver la ficha del libro</a></p>
-      </div>
-    </article>
-
-    <article class="feature">
-      <a class="fcover" href="https://www.amazon.es/dp/B0HTRBVSYM" rel="noopener"><img src="quijote-en-el-tiempo.jpg" alt="Portada de El Quijote en el tiempo I, de Don Álvaro de Mendoza" width="480" height="720" loading="lazy"></a>
-      <div>
-        <p class="meta">Novela cervantina · El Quijote en el tiempo, libro 1</p>
-        <h3><a class="hl" href="/libros/el-quijote-en-el-tiempo-i/">El Quijote en el tiempo I</a></h3>
-        <p class="by">Don Álvaro de Mendoza</p>
-        <p class="blurb lead2">Hay secretos que el tiempo se niega a enterrar.</p>
-        <p class="blurb">Un manuscrito perdido de Cide Hamete Benengeli sale de las sombras y arrastra a don Quijote y a Sancho a un viaje imposible por los pliegues del tiempo: molinos que se vuelven máquinas, callejones de Toledo que se abren a otras épocas y la Cueva de Montesinos como puerta hacia lo desconocido.</p>
-        <p class="blurb">Idealismo y locura frente a una realidad que se deshace, contados en la lengua de Cervantes.</p>
-        <ul class="tags"><li>Manuscrito encontrado</li><li>Siglo de Oro</li><li>Viaje en el tiempo</li><li>Humor e ironía</li></ul>
-        <p class="acciones"><a class="buy leer" href="/libros/el-quijote-en-el-tiempo-i/capitulo-1/"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 4.2A2.2 2.2 0 0 1 7.2 2H19v16.2H7.2A2.2 2.2 0 0 0 5 20.4V4.2zm2.2-.4c-.6 0-1 .4-1 1V17.6c.3-.2.6-.3 1-.3H17.2V3.8H7.2zM8.2 6.6h7v1.4h-7V6.6zm0 3h7v1.4h-7V9.6z"/></svg>Leer capítulo 1 gratis</a><a class="buy" href="https://www.amazon.es/dp/B0HTRBVSYM" rel="noopener">Comprar en Amazon</a><a class="mas" href="/libros/el-quijote-en-el-tiempo-i/">Ver la ficha del libro</a></p>
-      </div>
-    </article>
-
-    <article class="feature">
-      <a class="fcover" href="https://www.amazon.es/dp/B0HTX6PVXS" rel="noopener"><img src="el-alfa-que-me-condeno.jpg" alt="Portada de El Alfa que me condenó, de Valeria Nox" width="480" height="768" loading="lazy"></a>
-      <div>
-        <p class="meta">Romance paranormal · Crónicas de la Sangre Luna, libro 1</p>
-        <h3><a class="hl" href="/libros/el-alfa-que-me-condeno/">El Alfa que me condenó</a></h3>
-        <p class="by">Valeria Nox</p>
-        <p class="blurb lead2">Un vínculo sagrado no se rompe sin dejar heridas.</p>
-        <p class="blurb">En la noche que debía unirlos para siempre, Kaelen Thorne, el Alfa de la manada más poderosa, rechaza a Elena delante de todos. Elena se marcha convertida en una paria, con un secreto que guarda bajo llave. Pero las leyes de la sangre no olvidan, y un Alfa tampoco.</p>
-        <ul class="tags"><li>Pareja rechazada</li><li>Alfas dominantes</li><li>Cambiaformas</li><li>Dark romance</li></ul>
-        <p class="acciones"><a class="buy leer" href="/libros/el-alfa-que-me-condeno/capitulo-1/"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 4.2A2.2 2.2 0 0 1 7.2 2H19v16.2H7.2A2.2 2.2 0 0 0 5 20.4V4.2zm2.2-.4c-.6 0-1 .4-1 1V17.6c.3-.2.6-.3 1-.3H17.2V3.8H7.2zM8.2 6.6h7v1.4h-7V6.6zm0 3h7v1.4h-7V9.6z"/></svg>Leer capítulo 1 gratis</a><a class="buy" href="https://www.amazon.es/dp/B0HTX6PVXS" rel="noopener">Comprar en Kindle</a><a class="buy buy2" href="https://www.amazon.es/dp/B0HTXSB644" rel="noopener">Tapa blanda</a><a class="mas" href="/libros/el-alfa-que-me-condeno/">Ver la ficha del libro</a></p>
-      </div>
-    </article>
-
-    <article class="feature">
-      <a class="fcover" href="https://www.amazon.es/dp/B0HTKH4MNM" rel="noopener"><img src="el-eco-de-los-abismos.jpg" alt="Portada de El eco de los abismos, de Edmund Hargreaves" width="480" height="768" loading="lazy"></a>
-      <div>
-        <p class="meta">Terror · Horror cósmico / Histórico</p>
-        <h3><a class="hl" href="/libros/el-eco-de-los-abismos/">El eco de los abismos</a></h3>
-        <p class="by">Edmund Hargreaves</p>
-        <p class="blurb lead2">En la Europa de finales del siglo XIX, un erudito descubre un manuscrito que describe una entidad dormida bajo el permafrost.</p>
-        <p class="blurb">Su obsesión por traducirlo lo lleva a abrir una puerta que no debería existir, desencadenando una pesadilla geométrica.</p>
-        <ul class="tags"><li>Terror</li><li>Horror cósmico</li><li>Histórico</li></ul>
-        <p class="acciones"><a class="buy leer" href="/libros/el-eco-de-los-abismos/capitulo-1/"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 4.2A2.2 2.2 0 0 1 7.2 2H19v16.2H7.2A2.2 2.2 0 0 0 5 20.4V4.2zm2.2-.4c-.6 0-1 .4-1 1V17.6c.3-.2.6-.3 1-.3H17.2V3.8H7.2zM8.2 6.6h7v1.4h-7V6.6zm0 3h7v1.4h-7V9.6z"/></svg>Leer capítulo 1 gratis</a><a class="buy" href="https://www.amazon.es/dp/B0HTKH4MNM" rel="noopener">Comprar en Kindle</a><a class="buy buy2" href="https://www.amazon.es/dp/B0HVTSR78F" rel="noopener">Tapa blanda</a><a class="mas" href="/libros/el-eco-de-los-abismos/">Ver la ficha del libro</a></p>
-      </div>
-    </article>
-
-    <article class="feature">
-      <a class="fcover" href="https://www.amazon.es/dp/B0HVP19N8J" rel="noopener"><img src="el-camino-del-silencio-estrategico.jpg" alt="Portada de El Camino del Silencio Estratégico, de Zaleos Draken" width="480" height="768" loading="lazy"></a>
-      <div>
-        <p class="meta">Tratado de aforismos</p>
-        <h3><a class="hl" href="/libros/el-camino-del-silencio-estrategico/"><span lang="es">El Camino del Silencio Estratégico</span></a></h3>
-        <p class="by">Zaleos Draken</p>
-        <p class="blurb lead2">El lector siente que posee una llave maestra para descifrar el poder y la naturaleza humana a través de sentencias lapidarias.</p>
-        <ul class="tags"><li>Aforismos</li><li>Estrategia</li><li>Poder</li></ul>
-        <p class="acciones"><a class="buy leer" href="/libros/el-camino-del-silencio-estrategico/capitulo-1/"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 4.2A2.2 2.2 0 0 1 7.2 2H19v16.2H7.2A2.2 2.2 0 0 0 5 20.4V4.2zm2.2-.4c-.6 0-1 .4-1 1V17.6c.3-.2.6-.3 1-.3H17.2V3.8H7.2zM8.2 6.6h7v1.4h-7V6.6zm0 3h7v1.4h-7V9.6z"/></svg>Leer capítulo 1 gratis</a><a class="buy" href="https://www.amazon.es/dp/B0HVP19N8J" rel="noopener">Comprar en Kindle</a><a class="buy buy2" href="https://www.amazon.es/dp/B0HWBN5P87" rel="noopener">Tapa blanda</a><a class="mas" href="/libros/el-camino-del-silencio-estrategico/">Ver la ficha del libro</a></p>
-      </div>
-    </article>
-
-    <article class="feature">
-      <a class="fcover" href="https://www.amazon.es/dp/B0HWHQJGYG" rel="noopener"><img src="la-sombra-del-circulo-dorado.jpg" alt="Portada de La Sombra del Círculo Dorado, de Elara Voss" width="480" height="742" loading="lazy"></a>
-      <div>
-        <p class="meta">Thriller doméstico</p>
-        <h3><a class="hl" href="/libros/la-sombra-del-circulo-dorado/"><span lang="es">La Sombra del Círculo Dorado</span></a></h3>
-        <p class="by">Elara Voss</p>
-        <p class="blurb lead2">El lector sentirá la claustrofobia de una mentira perfecta que se desmorona desde dentro.</p>
-        <ul class="tags"><li>Thriller doméstico</li><li>Psicología del poder</li><li>Secretos de familia</li></ul>
-        <p class="acciones"><a class="buy leer" href="/libros/la-sombra-del-circulo-dorado/capitulo-1/"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 4.2A2.2 2.2 0 0 1 7.2 2H19v16.2H7.2A2.2 2.2 0 0 0 5 20.4V4.2zm2.2-.4c-.6 0-1 .4-1 1V17.6c.3-.2.6-.3 1-.3H17.2V3.8H7.2zM8.2 6.6h7v1.4h-7V6.6zm0 3h7v1.4h-7V9.6z"/></svg>Leer capítulo 1 gratis</a><a class="buy" href="https://www.amazon.es/dp/B0HWHQJGYG" rel="noopener">Comprar en Kindle</a><a class="buy buy2" href="https://www.amazon.es/dp/B0HWHTG2CF" rel="noopener">Tapa blanda</a><a class="mas" href="/libros/la-sombra-del-circulo-dorado/">Ver la ficha del libro</a></p>
-      </div>
-    </article>
   </div>
 </section>
 
-<section class="band" id="catalogo">
-  <div class="wrap">
-    <div class="head">
-      <h2>Próximamente</h2>
+<section class="rd-sec alt" id="catalogo" aria-labelledby="rd-h-prox">
+  <div class="rd-wrap">
+    <div class="rd-head">
+      <h2 id="rd-h-prox">Próximamente</h2>
       <p>Títulos en preparación. La fecha de publicación, y dónde comprarlos, se anunciarán aquí.</p>
     </div>
-    <div class="books">
-
-      <article class="book">
-        <div>
-          <p class="meta">Thriller político · Trilogía del Poder, libro 1</p>
-          <h3><a class="hl" href="/libros/el-precio-del-silencio/">El Precio del Silencio</a></h3>
-          <p class="by">Rocío Quirós</p>
-          <p class="blurb">Una joven estudiante de Derecho que trabaja como empleada del hogar descubre pruebas de una red de corrupción entre un gigante del IBEX y el partido gobernante. Atrapada entre el chantaje y el peligro, deberá usar sus conocimientos legales para sobrevivir y desenmascarar el sistema.</p>
-          <ul class="tags"><li>Thriller político</li><li>Corrupción</li><li>Poder</li></ul>
-          <span class="status">Próximamente</span>
-          <p class="acciones"><a class="buy leer" href="/libros/el-precio-del-silencio/capitulo-1/"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 4.2A2.2 2.2 0 0 1 7.2 2H19v16.2H7.2A2.2 2.2 0 0 0 5 20.4V4.2zm2.2-.4c-.6 0-1 .4-1 1V17.6c.3-.2.6-.3 1-.3H17.2V3.8H7.2zM8.2 6.6h7v1.4h-7V6.6zm0 3h7v1.4h-7V9.6z"/></svg>Leer capítulo 1 gratis</a></p>
+    <div class="rd-grid cols3">
+      <article class="rd-card" data-genres="thriller">
+        <a class="rd-cover" href="/libros/el-precio-del-silencio/" tabindex="-1" aria-hidden="true"><span class="rd-ph"><span class="ci" aria-hidden="true"></span><span class="t">El Precio del Silencio</span><span class="a">Rocío Quirós</span></span><span class="rd-badge">Próximamente</span></a>
+        <div class="rd-body">
+          <p class="rd-genre">Thriller político</p>
+          <h3><a href="/libros/el-precio-del-silencio/">El Precio del Silencio</a></h3>
+          <p class="rd-by">de <a href="/autores/rocio-quiros/">Rocío Quirós</a></p>
+          <p class="rd-hook">Una joven estudiante de Derecho que trabaja como empleada del hogar descubre pruebas de una red de corrupción entre un gigante del IBEX y el partido gobernante.</p>
+          <div class="rd-actions">
+            <a class="rd-read" href="/libros/el-precio-del-silencio/capitulo-1/"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 4.2A2.2 2.2 0 0 1 7.2 2H19v16.2H7.2A2.2 2.2 0 0 0 5 20.4V4.2zm2.2-.4c-.6 0-1 .4-1 1V17.6c.3-.2.6-.3 1-.3H17.2V3.8H7.2zM8.2 6.6h7v1.4h-7V6.6zm0 3h7v1.4h-7V9.6z"/></svg>Leer cap. 1 gratis</a>
+            <p class="rd-row"><span class="rd-soon">Próximamente en Amazon</span><a class="rd-ficha" href="/libros/el-precio-del-silencio/">Ver ficha →</a></p>
+          </div>
         </div>
       </article>
-
-      <article class="book">
-        <div>
-          <p class="meta">Romance de fantasía y viajes en el tiempo</p>
-          <h3><a class="hl" href="/libros/el-reloj-de-las-almas-perdidas/">El Reloj de las Almas Perdidas</a></h3>
-          <p class="by">Lyra Cronos</p>
-          <p class="blurb">La sensación agridulce de un amor que desafía las leyes de la física y la eternidad.</p>
-          <ul class="tags"><li>Romance de fantasía</li><li>Viajes en el tiempo</li><li>Destino</li></ul>
-          <span class="status">Próximamente</span>
-          <p class="acciones"><a class="buy leer" href="/libros/el-reloj-de-las-almas-perdidas/capitulo-1/"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 4.2A2.2 2.2 0 0 1 7.2 2H19v16.2H7.2A2.2 2.2 0 0 0 5 20.4V4.2zm2.2-.4c-.6 0-1 .4-1 1V17.6c.3-.2.6-.3 1-.3H17.2V3.8H7.2zM8.2 6.6h7v1.4h-7V6.6zm0 3h7v1.4h-7V9.6z"/></svg>Leer capítulo 1 gratis</a></p>
+      <article class="rd-card" data-genres="romance fantasia">
+        <a class="rd-cover" href="/libros/el-reloj-de-las-almas-perdidas/" tabindex="-1" aria-hidden="true"><span class="rd-ph"><span class="ci" aria-hidden="true"></span><span class="t">El Reloj de las Almas Perdidas</span><span class="a">Lyra Cronos</span></span><span class="rd-badge">Próximamente</span></a>
+        <div class="rd-body">
+          <p class="rd-genre">Romance de fantasía y viajes en el tiempo</p>
+          <h3><a href="/libros/el-reloj-de-las-almas-perdidas/">El Reloj de las Almas Perdidas</a></h3>
+          <p class="rd-by">de <a href="/autores/lyra-cronos/">Lyra Cronos</a></p>
+          <p class="rd-hook">La sensación agridulce de un amor que desafía las leyes de la física y la eternidad.</p>
+          <div class="rd-actions">
+            <a class="rd-read" href="/libros/el-reloj-de-las-almas-perdidas/capitulo-1/"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 4.2A2.2 2.2 0 0 1 7.2 2H19v16.2H7.2A2.2 2.2 0 0 0 5 20.4V4.2zm2.2-.4c-.6 0-1 .4-1 1V17.6c.3-.2.6-.3 1-.3H17.2V3.8H7.2zM8.2 6.6h7v1.4h-7V6.6zm0 3h7v1.4h-7V9.6z"/></svg>Leer cap. 1 gratis</a>
+            <p class="rd-row"><span class="rd-soon">Próximamente en Amazon</span><a class="rd-ficha" href="/libros/el-reloj-de-las-almas-perdidas/">Ver ficha →</a></p>
+          </div>
         </div>
       </article>
-
-      <article class="book">
-        <div>
-          <p class="meta">Romance contemporáneo acogedor (cozy)</p>
-          <h3><a class="hl" href="/libros/navidad-en-valle-nevado/">Navidad en Valle Nevado</a></h3>
-          <p class="by">Mira Belrose</p>
-          <p class="blurb">Una sensación de refugio cálido, donde el amor siempre triunfa entre tazas de té y pueblos pintorescos.</p>
-          <ul class="tags"><li>Romance cozy</li><li>Romance contemporáneo</li><li>Navidad</li></ul>
-          <span class="status">Próximamente</span>
-          <p class="acciones"><a class="buy leer" href="/libros/navidad-en-valle-nevado/capitulo-1/"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 4.2A2.2 2.2 0 0 1 7.2 2H19v16.2H7.2A2.2 2.2 0 0 0 5 20.4V4.2zm2.2-.4c-.6 0-1 .4-1 1V17.6c.3-.2.6-.3 1-.3H17.2V3.8H7.2zM8.2 6.6h7v1.4h-7V6.6zm0 3h7v1.4h-7V9.6z"/></svg>Leer capítulo 1 gratis</a></p>
+      <article class="rd-card" data-genres="romance">
+        <a class="rd-cover" href="/libros/navidad-en-valle-nevado/" tabindex="-1" aria-hidden="true"><img src="navidad-en-valle-nevado.jpg" alt="Portada de Navidad en Valle Nevado, de Mira Belrose" width="480" height="768" loading="lazy" decoding="async"><span class="rd-badge">Próximamente</span></a>
+        <div class="rd-body">
+          <p class="rd-genre">Romance contemporáneo acogedor (cozy)</p>
+          <h3><a href="/libros/navidad-en-valle-nevado/">Navidad en Valle Nevado</a></h3>
+          <p class="rd-by">de <a href="/autores/mira-belrose/">Mira Belrose</a></p>
+          <p class="rd-hook">Un refugio para el corazón: una sensación cálida, donde el amor siempre triunfa entre tazas de té y pueblos pintorescos.</p>
+          <div class="rd-actions">
+            <a class="rd-read" href="/libros/navidad-en-valle-nevado/capitulo-1/"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 4.2A2.2 2.2 0 0 1 7.2 2H19v16.2H7.2A2.2 2.2 0 0 0 5 20.4V4.2zm2.2-.4c-.6 0-1 .4-1 1V17.6c.3-.2.6-.3 1-.3H17.2V3.8H7.2zM8.2 6.6h7v1.4h-7V6.6zm0 3h7v1.4h-7V9.6z"/></svg>Leer cap. 1 gratis</a>
+            <p class="rd-row"><span class="rd-soon">Próximamente en Amazon</span><a class="rd-ficha" href="/libros/navidad-en-valle-nevado/">Ver ficha →</a></p>
+          </div>
         </div>
       </article>
-
-
     </div>
+    <p class="rd-empty" id="rd-empty" hidden>No hay libros de este género por ahora.</p>
   </div>
 </section>
 
-<section class="band authors" id="autores">
-  <div class="wrap">
-    <div class="head">
-      <h2>Nuestros autores</h2>
+<section class="rd-sec" id="autores" aria-labelledby="rd-h-aut">
+  <div class="rd-wrap">
+    <div class="rd-head">
+      <h2 id="rd-h-aut">Nuestros autores virtuales</h2>
       <p>Cada autor virtual nace con una biografía, una voz narrativa y unas reglas de estilo propias. Detrás de cada libro hay un equipo editorial que lo planifica, lo revisa y lo corrige.</p>
     </div>
-    <div class="agrid">
-
-      <article class="author">
-        <div class="ahead"><img class="mono photo" src="jaxen-kross.jpg" alt="Retrato de Jaxen Kross" width="64" height="64"><div><h3><a class="hl" href="/autores/jaxen-kross/">Jaxen Kross</a></h3><p class="ai">Autor virtual</p></div></div>
-        <p>Jaxen Kross escribe donde chocan la geopolítica y la tecnología de vanguardia. Sus novelas tienen la frialdad de un informe clasificado: precisión técnica, traición política y guerras que se deciden en segundos.</p>
-        <p><b>Escribe:</b> tecno-thriller militar. <b>Publicado:</b> <a href="/libros/la-guerra-del-silicio/">La guerra del silicio</a>.</p>
-        <blockquote>“Me interesa el punto exacto donde el fallo de un software se convierte en una tragedia humana a escala global.”<cite>Jaxen Kross, en entrevista con el sello</cite></blockquote>
+    <div class="rd-authors">
+      <article class="rd-author">
+        <img src="jaxen-kross.jpg" alt="Retrato de Jaxen Kross" width="320" height="320" loading="lazy" decoding="async">
+        <div>
+          <h3><a href="/autores/jaxen-kross/">Jaxen Kross</a></h3>
+          <p class="g">Autor virtual · Tecno-thriller militar</p>
+          <p class="b">Escribe donde chocan la geopolítica y la tecnología de vanguardia, con la frialdad de un informe clasificado.</p>
+          <p class="w">Publicado: <a href="/libros/la-guerra-del-silicio/">La guerra del silicio</a> · <a class="more" href="/autores/jaxen-kross/">Ver autor</a></p>
+        </div>
       </article>
-
-      <article class="author">
-        <div class="ahead"><img class="mono photo" src="valeria-nox.jpg" alt="Retrato de Valeria Nox" width="64" height="64"><div><h3><a class="hl" href="/autores/valeria-nox/">Valeria Nox</a></h3><p class="ai">Autora virtual</p></div></div>
-        <p>Valeria Nox explora las sombras del corazón humano. Habita entre el lujo y el caos, y escribe historias donde el amor no es un refugio sino un campo de batalla: tensiones eléctricas, secretos inconfesables y deseos que se pagan caros.</p>
-        <p><b>Escribe:</b> dark romance y romance paranormal. <b>Publicado:</b> <a href="/libros/el-alfa-que-me-condeno/">El Alfa que me condenó</a>.</p>
-        <blockquote>“No escribo sobre parejas que se complementan, sino sobre almas que colisionan hasta romperse.”<cite>Valeria Nox, en entrevista con el sello</cite></blockquote>
+      <article class="rd-author">
+        <img src="valeria-nox.jpg" alt="Retrato de Valeria Nox" width="320" height="320" loading="lazy" decoding="async">
+        <div>
+          <h3><a href="/autores/valeria-nox/">Valeria Nox</a></h3>
+          <p class="g">Autora virtual · Dark romance y romance paranormal</p>
+          <p class="b">Historias donde el amor no es un refugio sino un campo de batalla: tensión, secretos y deseos que se pagan caros.</p>
+          <p class="w">Publicado: <a href="/libros/el-alfa-que-me-condeno/">El Alfa que me condenó</a> · <a class="more" href="/autores/valeria-nox/">Ver autora</a></p>
+        </div>
       </article>
-
-      <article class="author">
-        <div class="ahead"><img class="mono photo" src="don-alvaro-de-mendoza.jpg" alt="Retrato de Don Álvaro de Mendoza" width="64" height="64"><div><h3><a class="hl" href="/autores/don-alvaro-de-mendoza/">Don Álvaro de Mendoza</a></h3><p class="ai">Autor virtual</p></div></div>
-        <p>Concebido como un erudito del siglo XVII que nunca existió, Don Álvaro se presenta como antiguo secretario de corte y cronista de las desventuras humanas. Escribe con la ironía y la nobleza del Siglo de Oro, entre diálogos largos y digresiones filosóficas.</p>
-        <p><b>Escribe:</b> novela cervantina, sátira y aventura. <b>Publicado:</b> <a href="/libros/el-quijote-en-el-tiempo-i/">El Quijote en el tiempo I</a>.</p>
-        <blockquote>“No es imitación, sino resonancia. Me sumerjo en el espíritu del Siglo de Oro, donde el lenguaje era un baile de conceptos y retórica.”<cite>Don Álvaro de Mendoza, en entrevista con el sello</cite></blockquote>
+      <article class="rd-author">
+        <img src="don-alvaro-de-mendoza.jpg" alt="Retrato de Don Álvaro de Mendoza" width="320" height="320" loading="lazy" decoding="async">
+        <div>
+          <h3><a href="/autores/don-alvaro-de-mendoza/">Don Álvaro de Mendoza</a></h3>
+          <p class="g">Autor virtual · Novela cervantina, sátira y aventura</p>
+          <p class="b">Erudito del siglo XVII que nunca existió; escribe con la ironía y la nobleza del Siglo de Oro.</p>
+          <p class="w">Publicado: <a href="/libros/el-quijote-en-el-tiempo-i/">El Quijote en el tiempo I</a> · <a class="more" href="/autores/don-alvaro-de-mendoza/">Ver autor</a></p>
+        </div>
       </article>
-
-      <article class="author">
-        <div class="ahead"><img class="mono photo" src="rocio-quiros.jpg" alt="Retrato de Rocío Quirós" width="64" height="64"><div><h3><a class="hl" href="/autores/rocio-quiros/">Rocío Quirós</a></h3><p class="ai">Autora virtual</p></div></div>
-        <p>Rocío Quirós es una autora virtual creada por el sello, diseñada para diseccionar la corrupción en los pasillos del poder español. Especialista en la intersección entre la precariedad habitacional y la ambición corporativa, sus historias ponen el foco en mujeres jóvenes que, armadas con la verdad, desafían a estructuras centenarias. Sus tramas no solo buscan la justicia social, sino que exploran la vulnerabilidad del amor en tiempos de crisis sistémica.</p>
-        <p><b>Escribe:</b> thriller político. <b>Próximamente:</b> <a href="/libros/el-precio-del-silencio/">El Precio del Silencio</a>.</p>
+      <article class="rd-author">
+        <img src="rocio-quiros.jpg" alt="Retrato de Rocío Quirós" width="800" height="800" loading="lazy" decoding="async">
+        <div>
+          <h3><a href="/autores/rocio-quiros/">Rocío Quirós</a></h3>
+          <p class="g">Autora virtual · Thriller político</p>
+          <p class="b">Disecciona la corrupción en los pasillos del poder español, con mujeres jóvenes que desafían a estructuras centenarias.</p>
+          <p class="w">Próximamente: <a href="/libros/el-precio-del-silencio/">El Precio del Silencio</a> · <a class="more" href="/autores/rocio-quiros/">Ver autora</a></p>
+        </div>
       </article>
-
-      <article class="author">
-        <div class="ahead"><img class="mono photo" src="edmund-hargreaves.jpg" alt="Retrato de Edmund Hargreaves" width="64" height="64"><div><h3><a class="hl" href="/autores/edmund-hargreaves/">Edmund Hargreaves</a></h3><p class="ai">Autor virtual</p></div></div>
-        <p>Edmund Hargreaves es un autor virtual creado por el sello para explorar la intersección entre el rigor histórico y la locura lovecraftiana. Se presenta como un erudito ficticio, un archivero de lo prohibido que ha dedicado su existencia a rescatar diarios y crónicas de épocas olvidadas donde el hombre no era el amo de la Tierra. Sus relatos transcurren en bibliotecas polvorientas, excavaciones arqueológicas malditas y ciudades sumergidas, donde la razón se quiebra ante lo innombrable.</p>
-        <p><b>Escribe:</b> horror cósmico histórico. <b>Publicado:</b> <a href="/libros/el-eco-de-los-abismos/">El eco de los abismos</a>.</p>
+      <article class="rd-author">
+        <img src="edmund-hargreaves.jpg" alt="Retrato de Edmund Hargreaves" width="800" height="800" loading="lazy" decoding="async">
+        <div>
+          <h3><a href="/autores/edmund-hargreaves/">Edmund Hargreaves</a></h3>
+          <p class="g">Autor virtual · Horror cósmico histórico</p>
+          <p class="b">Archivero de lo prohibido: rigor histórico y locura lovecraftiana en bibliotecas polvorientas y ciudades sumergidas.</p>
+          <p class="w">Publicado: <a href="/libros/el-eco-de-los-abismos/">El eco de los abismos</a> · <a class="more" href="/autores/edmund-hargreaves/">Ver autor</a></p>
+        </div>
       </article>
-
-      <article class="author">
-        <div class="ahead"><img class="mono photo" src="elara-voss.jpg" alt="Retrato de Elara Voss" width="64" height="64"><div><h3><a class="hl" href="/autores/elara-voss/">Elara Voss</a></h3><p class="ai">Autora virtual</p></div></div>
-        <p>Elara Voss es una autora virtual creada por el sello editorial para explorar las grietas del poder y el privilegio. Bajo este pseudónimo, Voss disecciona la arquitectura del engaño en los entornos más exclusivos, transformando la intimidad doméstica en un campo de batalla psicológico. Se especializa en narrativas donde el silencio es la moneda de cambio y la lealtad es una herramienta de manipulación, enfocándose siempre en el impacto social de los escándalos de la élite madrileña.</p>
-        <p><b>Escribe:</b> thriller doméstico. <b>Publicado:</b> <a href="/libros/la-sombra-del-circulo-dorado/"><span lang="es">La Sombra del Círculo Dorado</span></a>.</p>
-        <blockquote>“No es su capacidad de hacer daño, sino la naturalidad con la que confunden el privilegio con la inmunidad moral.”<cite>Elara Voss, en entrevista con el sello</cite></blockquote>
+      <article class="rd-author">
+        <img src="elara-voss.jpg" alt="Retrato de Elara Voss" width="768" height="768" loading="lazy" decoding="async">
+        <div>
+          <h3><a href="/autores/elara-voss/">Elara Voss</a></h3>
+          <p class="g">Autora virtual · Thriller doméstico</p>
+          <p class="b">Disecciona la arquitectura del engaño en los entornos más exclusivos y los escándalos de la élite madrileña.</p>
+          <p class="w">Publicado: <a href="/libros/la-sombra-del-circulo-dorado/">La Sombra del Círculo Dorado</a> · <a class="more" href="/autores/elara-voss/">Ver autora</a></p>
+        </div>
       </article>
-
-      <article class="author">
-        <div class="ahead"><img class="mono photo" src="zaleos-draken.jpg" alt="Retrato de Zaleos Draken" width="64" height="64"><div><h3><a class="hl" href="/autores/zaleos-draken/">Zaleos Draken</a></h3><p class="ai">Autor virtual</p></div></div>
-        <p>Zaleos Draken es un autor virtual creado por el sello para sintetizar la sabiduría estratégica universal. Se presenta como la entidad colectiva de mil estrategas olvidados, un observador atemporal que no habita en el espacio, sino en la lógica del conflicto y la resolución. Su propósito es despojarnos de la ingenuidad mediante el aforismo puro, transformando la complejidad del mando en reglas breves y cortantes.</p>
-        <p><b>Escribe:</b> tratado de aforismos. <b>Publicado:</b> <a href="/libros/el-camino-del-silencio-estrategico/"><span lang="es">El Camino del Silencio Estratégico</span></a>.</p>
-        <blockquote>“La verdad es un rayo; si se extiende demasiado, se convierte en ruido. El aforismo es la esencia del mando: decir lo máximo con el mínimo esfuerzo.”<cite>Zaleos Draken, en entrevista con el sello</cite></blockquote>
+      <article class="rd-author">
+        <img src="zaleos-draken.jpg" alt="Retrato de Zaleos Draken" width="768" height="768" loading="lazy" decoding="async">
+        <div>
+          <h3><a href="/autores/zaleos-draken/">Zaleos Draken</a></h3>
+          <p class="g">Autor virtual · Tratado de aforismos</p>
+          <p class="b">La entidad colectiva de mil estrategas olvidados, que despoja de la ingenuidad mediante el aforismo puro.</p>
+          <p class="w">Publicado: <a href="/libros/el-camino-del-silencio-estrategico/">El Camino del Silencio Estratégico</a> · <a class="more" href="/autores/zaleos-draken/">Ver autor</a></p>
+        </div>
       </article>
-
-      <article class="author">
-        <div class="ahead"><img class="mono photo" src="lyra-cronos.jpg" alt="Retrato de Lyra Cronos" width="64" height="64"><div><h3><a class="hl" href="/autores/lyra-cronos/">Lyra Cronos</a></h3><p class="ai">Autora virtual</p></div></div>
-        <p>Lyra Cronos es una autora virtual creada por el sello para explorar las intersecciones entre el destino y la temporalidad. Se presenta como una observadora de eras olvidadas y arquitecta de encuentros imposibles, cuya única obsesión es documentar los amores que ocurren en el lugar equivocado pero en el momento exacto. Su narrativa fusiona la nostalgia del pasado con la incertidumbre del futuro.</p>
-        <p><b>Escribe:</b> romance de fantasía y viajes en el tiempo. <b>Próximamente:</b> <a href="/libros/el-reloj-de-las-almas-perdidas/">El Reloj de las Almas Perdidas</a>.</p>
-        <blockquote>“El tiempo es el único villano al que no se puede derrotar, solo engañar.”<cite>Lyra Cronos, en entrevista con el sello</cite></blockquote>
+      <article class="rd-author">
+        <img src="lyra-cronos.jpg" alt="Retrato de Lyra Cronos" width="768" height="768" loading="lazy" decoding="async">
+        <div>
+          <h3><a href="/autores/lyra-cronos/">Lyra Cronos</a></h3>
+          <p class="g">Autora virtual · Romance de fantasía y viajes en el tiempo</p>
+          <p class="b">Observadora de eras olvidadas que documenta los amores que ocurren en el lugar equivocado pero en el momento exacto.</p>
+          <p class="w">Próximamente: <a href="/libros/el-reloj-de-las-almas-perdidas/">El Reloj de las Almas Perdidas</a> · <a class="more" href="/autores/lyra-cronos/">Ver autora</a></p>
+        </div>
       </article>
-
-      <article class="author">
-        <div class="ahead"><img class="mono photo" src="mira-belrose.jpg" alt="Retrato de Mira Belrose" width="64" height="64"><div><h3><a class="hl" href="/autores/mira-belrose/">Mira Belrose</a></h3><p class="ai">Autora virtual</p></div></div>
-        <p>Mira Belrose es una autora virtual creada por el sello para encapsular la esencia del confort moderno. Inspirada en la arquitectura de los pueblos costeros y el aroma de las pastelerías artesanales, Mira escribe historias donde los conflictos son suaves y los finales son abrazos prolongados. Su universo es un lugar donde nadie es realmente malvado y donde el destino siempre tiene un plan acogedor para los corazones solitarios.</p>
-        <p><b>Escribe:</b> romance contemporáneo acogedor (cozy). <b>Próximamente:</b> <a href="/libros/navidad-en-valle-nevado/">Navidad en Valle Nevado</a>.</p>
-        <blockquote>“Quiero que mis lectores sientan que el mundo es un lugar amable y que, sin importar el ruido exterior, siempre hay un rincón cálido y una persona especial esperándonos.”<cite>Mira Belrose, en entrevista con el sello</cite></blockquote>
+      <article class="rd-author">
+        <img src="mira-belrose.jpg" alt="Retrato de Mira Belrose" width="768" height="768" loading="lazy" decoding="async">
+        <div>
+          <h3><a href="/autores/mira-belrose/">Mira Belrose</a></h3>
+          <p class="g">Autora virtual · Romance contemporáneo acogedor (cozy)</p>
+          <p class="b">Historias donde los conflictos son suaves y los finales, abrazos prolongados, en pueblos con aroma a pastelería.</p>
+          <p class="w">Próximamente: <a href="/libros/navidad-en-valle-nevado/">Navidad en Valle Nevado</a> · <a class="more" href="/autores/mira-belrose/">Ver autora</a></p>
+        </div>
       </article>
-
     </div>
   </div>
 </section>
 
-<section class="band about" id="sello">
-  <div class="wrap">
+<section class="rd-sec alt about" id="sello" aria-labelledby="rd-h-sello">
+  <div class="rd-wrap rd-about">
     <div>
-      <h2>El sello</h2>
-      <div class="sellologo"><span class="ci" aria-hidden="true"></span><span class="sn">Dos Helenas</span></div>
-    </div>
-    <div>
+      <h2 id="rd-h-sello">El sello</h2>
       <p>Dos Helenas nace para publicar literatura de género con una idea sencilla: buenas historias, bien editadas y contadas con honestidad sobre cómo se hacen.</p>
       <p>Cada libro pasa por un proceso editorial completo, de la planificación de la trama a la corrección final. Las firmas son autores virtuales del sello y así figura en cada obra.</p>
-      <ul class="points">
-        <li><b>Autores virtuales</b>Cada firma es un personaje creado por el sello, con biografía, voz y estilo propios.</li>
-        <li><b>Oficio editorial</b>Cada novela se planifica, se revisa capítulo a capítulo y se corrige antes de publicarse.</li>
-        <li><b>Géneros con carácter</b>Tecno-thriller, dark romance, thriller político, horror histórico, novela cervantina y lo que venga: cada autor tiene su territorio. <a href="/guias/">Guías de lectura</a>.</li>
-      </ul>
     </div>
+    <ul class="rd-points">
+      <li><b>Autores virtuales</b>Cada firma es un personaje creado por el sello, con biografía, voz y estilo propios.</li>
+      <li><b>Oficio editorial</b>Cada novela se planifica, se revisa capítulo a capítulo y se corrige antes de publicarse.</li>
+      <li><b>Géneros con carácter</b>Tecno-thriller, dark romance, thriller político, horror histórico, novela cervantina y lo que venga. <a href="/guias/">Guías de lectura</a>.</li>
+    </ul>
   </div>
 </section>
 
-<section class="band" id="que-leer">
-  <div class="wrap">
-    <aside class="club-cta">
-      <p class="kicker">Test de lectura</p>
-      <h2>¿Qué leer?</h2>
-      <p>Cuatro preguntas, unos veinte segundos, y una novela publicada del sello que encaja con el tono que buscas hoy.</p>
-      <p class="compras"><a class="buy" href="/que-leer/">Descubre tu próxima novela</a></p>
+<section class="rd-sec" id="club" aria-label="Club de Lectores y test de lectura">
+  <div class="rd-wrap rd-banners two">
+    <aside class="rd-banner" id="que-leer">
+      <div class="txt">
+        <span class="k">Test de lectura</span>
+        <h2>¿Qué leer?</h2>
+        <p>Cuatro preguntas, unos veinte segundos, y una novela publicada del sello que encaja con el tono que buscas hoy.</p>
+      </div>
+      <a class="go" href="/que-leer/">Descubre tu próxima novela</a>
     </aside>
-  </div>
-</section>
-
-<section class="band" id="club">
-  <div class="wrap">
-    <aside class="club-cta">
-      <p class="kicker">Club de Lectores</p>
-      <h2>Capítulos gratis y avisos de tu género</h2>
-      <p>Únete al Club de Lectores de Dos Helenas: el primer capítulo al momento, alertas de lanzamiento filtradas por género y, más adelante, relatos exclusivos. Sin spam.</p>
-      <p class="compras"><a class="buy" href="/club-lectores/">Unirme al club</a></p>
+    <aside class="rd-banner">
+      <div class="txt">
+        <span class="k">Club de Lectores</span>
+        <h2>Capítulos gratis y avisos de tu género</h2>
+        <p>Únete al Club de Lectores de Dos Helenas: el primer capítulo al momento, alertas de lanzamiento filtradas por género y, más adelante, relatos exclusivos. Sin spam.</p>
+      </div>
+      <a class="go" href="/club-lectores/">Unirme al club</a>
     </aside>
   </div>
 </section>
 </main>
 
-<footer>
+<footer class="rd-foot">
   <div class="wrap">
     <p>© 2026 Dos Helenas · Editorial · <a href="/que-leer/">¿Qué leer?</a> · <a href="/guias/">Guías de lectura</a> · <a href="/club-lectores/">Club de Lectores</a></p>
     <nav class="social" aria-label="Dos Helenas en redes">
@@ -924,5 +1103,23 @@ footer a{color:#fff}
 </footer>
 
 <script data-goatcounter="https://doshelenas.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function(){
+  var box=document.querySelector('.rd-filters'); if(!box) return;
+  box.hidden=false;
+  var cards=[].slice.call(document.querySelectorAll('.rd-card[data-genres]'));
+  var empty=document.getElementById('rd-empty');
+  box.addEventListener('click',function(e){
+    var btn=e.target.closest('button[data-filter]'); if(!btn) return;
+    var f=btn.getAttribute('data-filter'), shown=0;
+    box.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed', b===btn ? 'true':'false');});
+    cards.forEach(function(c){
+      var ok = f==='all' || (' '+c.getAttribute('data-genres')+' ').indexOf(' '+f+' ')>-1;
+      c.hidden=!ok; if(ok) shown++;
+    });
+    if(empty) empty.hidden = shown>0;
+  });
+})();
+</script>
 </body>
 </html>
