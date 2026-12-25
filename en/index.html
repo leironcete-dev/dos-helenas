@@ -10,7 +10,8 @@
 <link rel="alternate" hreflang="en" href="https://doshelenas.com/en/">
 <link rel="alternate" hreflang="x-default" href="https://doshelenas.com/">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#3D5E9C">
+<meta name="theme-color" content="#0E1830">
+<meta name="color-scheme" content="dark">
 <script>
 if (location.pathname === "/en/index.html") location.replace("/en/" + location.search + location.hash);
 </script>
@@ -44,7 +45,7 @@ PICTURE: el camafeo del sello, grande, sobre un campo azul porcelana con orla fi
 COLOUR and TYPE: azul porcelana dominante, blanco loza de apoyo, granate como único acento; Cormorant Garamond para títulos, Libre Franklin para texto.
 LAYOUT: cabecera centrada como una placa, catálogo en dos libros grandes, autores en dos columnas, nota sobre el sello y pie.
 */
-:root{color-scheme:light dark;
+:root{color-scheme:dark;
 --bg:light-dark(#FBFCFE,#0E1830);
 --paper:light-dark(#FFFFFF,#14213F);
 --blue:light-dark(#2F4F8F,#9DB6E4);
@@ -55,7 +56,7 @@ LAYOUT: cabecera centrada como una placa, catálogo en dos libros grandes, autor
 --soft:light-dark(#4F5B75,#AEB9D2);
 --line:light-dark(#C9D4E8,#2C3F6E);
 --accent:light-dark(#8A2438,#E58A9C)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:120px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
