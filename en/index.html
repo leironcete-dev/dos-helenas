@@ -782,6 +782,21 @@ body.modal-open{overflow:hidden}
 }
 
 </style>
+<style>
+.audio-promo{margin:20px 0;padding:20px 22px;border:1px solid var(--accent,#E58A9C);border-left:4px solid var(--accent,#E58A9C);border-radius:12px;background:var(--paper,#14213F);color:var(--ink,#E7ECF6);box-sizing:border-box;max-width:100%}
+.audio-promo .audio-promo-kicker{margin:0 0 6px;color:var(--accent,#E58A9C);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.audio-promo .audio-promo-title{margin:0 0 8px;font:600 clamp(23px,2.6vw,30px)/1.15 "Cormorant Garamond",Georgia,serif;color:var(--deep,#DDE6F7)}
+.audio-promo p{margin:0 0 12px;line-height:1.55}
+.audio-promo p:last-child{margin-bottom:0}
+.audio-promo a.audio-promo-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border-radius:999px;background:#E58A9C;color:#1A1020;font-size:14.5px;font-weight:700;line-height:1.3;text-align:center;text-decoration:none;box-sizing:border-box;max-width:100%}
+.audio-promo a.audio-promo-btn:hover{filter:brightness(1.08)}
+.audio-promo a:focus-visible,.audio-promo-small:focus-visible{outline:3px solid var(--blue,#9DB6E4);outline-offset:3px}
+a.audio-promo-small{display:block;margin:14px 0;padding:12px 14px;border:1px solid var(--accent,#E58A9C);border-radius:10px;background:var(--pale,#1A2A50);color:var(--deep,#DDE6F7);font-size:14px;font-weight:600;line-height:1.45;text-decoration:none;box-sizing:border-box}
+a.audio-promo-small:hover{text-decoration:underline}
+a.audio-promo-small span.audio-promo-more{display:block;margin-top:3px;color:var(--accent,#E58A9C);text-decoration:underline}
+.audio-promo-top{margin-top:0;margin-bottom:8px}
+@media(max-width:640px){.audio-promo{padding:16px}.audio-promo a.audio-promo-btn{width:100%}}
+</style>
 </head>
 <body>
 <a class="skip" href="#contenido">Skip to content</a>
@@ -826,6 +841,14 @@ body.modal-open{overflow:hidden}
   </div>
 </section>
 
+<div class="wrap" style="padding-top:20px">
+<div class="audio-promo audio-promo-top">
+<p class="audio-promo-kicker"><span aria-hidden="true">🎧</span> New · Free audiobook chapter</p>
+<p class="audio-promo-title">Listen to Chapter 1 of <em lang="es">La Sombra del Círculo Dorado</em></p>
+<p>Join the Club de Lectores to get the full 18-minute chapter, narrated in Spanish by Elara Voss, a virtual author of Dos Helenas. You can listen as soon as you subscribe.</p>
+<p><a class="audio-promo-btn" href="/club-lectores/">Subscribe and listen to Chapter 1</a></p>
+</div>
+</div>
 <section class="sec" id="novedades" aria-labelledby="h-libros"><div class="wrap">
   <div class="head"><div><p class="kicker">Catalogue</p><h2 id="h-libros">Books · Available now</h2></div>
   <p>Available on Amazon. Most titles are in Spanish; The Silicon War is in English.</p></div>
@@ -933,6 +956,7 @@ body.modal-open{overflow:hidden}
           <h3><a href="/en/books/la-sombra-del-circulo-dorado/" lang="es">La Sombra del Círculo Dorado</a></h3>
           <p class="byline">by <a href="/autores/elara-voss/">Elara Voss</a></p>
           <p class="hook">The reader will feel the claustrophobia of a perfect lie unraveling from within.</p>
+          <a class="audio-promo-small" href="/club-lectores/"><span aria-hidden="true">🎧</span> Free audiobook: Chapter 1 when you join the Club de Lectores<span class="audio-promo-more">Subscribe to listen →</span></a>
           <div class="actions">
             <a class="btn btn-read" href="/libros/la-sombra-del-circulo-dorado/capitulo-1/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 4.2A2.2 2.2 0 0 1 7.2 2H19v16.2H7.2A2.2 2.2 0 0 0 5 20.4V4.2zm2.2-.4c-.6 0-1 .4-1 1V17.6c.3-.2.6-.3 1-.3H17.2V3.8H7.2zM8.2 6.6h7v1.4h-7V6.6zm0 3h7v1.4h-7V9.6z"/></svg>Read Ch. 1 free</a>
             <div class="row">
@@ -1043,6 +1067,12 @@ body.modal-open{overflow:hidden}
     <p class="kicker">Club de Lectores</p>
     <h2>Get the first chapter free and hear about forthcoming books</h2>
     <p>Join the Dos Helenas readers’ club: the first chapter right away, launch alerts filtered by genre and, later, exclusive stories. No spam. The form is in Spanish.</p>
+    <div class="audio-promo ">
+<p class="audio-promo-kicker"><span aria-hidden="true">🎧</span> New · Free audiobook chapter</p>
+<p class="audio-promo-title">Listen to Chapter 1 of <em lang="es">La Sombra del Círculo Dorado</em></p>
+<p>Join the Club de Lectores to get the full 18-minute chapter, narrated in Spanish by Elara Voss, a virtual author of Dos Helenas. You can listen as soon as you subscribe.</p>
+<p><a class="audio-promo-btn" href="/club-lectores/">Subscribe and listen to Chapter 1</a></p>
+</div>
     <form class="club-form" id="club-form" method="post" action="https://4ae39438.sibforms.com/serve/MUIFAOQ-6GXhOuIMrbXkgiqC32y0mrKBdyd644Q_Tq66q3OnxR3w7nQTcZt10eu2O-IVVdVlJaI0P-n2qUeGTYz155Y7IFmePj_tt-lBzAp3JSXTxiTqTv-ffejrwhRmQ7fnyyvXmPF1KrZOMz9ULbaIxfs2E6SvpcXX1ON39yn3iXcpe0hIwiL2545ZA187FwllEdAqQB54j41B3Q==" novalidate>
       <label for="EMAIL">Your email address</label>
       <input type="email" id="EMAIL" name="EMAIL" autocomplete="email" required placeholder="nombre@correo.es" inputmode="email">
