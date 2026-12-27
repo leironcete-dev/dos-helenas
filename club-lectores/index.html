@@ -181,60 +181,34 @@ a.audio-promo-small span.audio-promo-more{display:block;margin-top:3px;color:var
     errorBox.textContent = "";
   }
   form.addEventListener("submit", function (ev) {
-    ev.preventDefault();
     clearError();
     var email = (form.EMAIL.value || "").trim();
     var listas = form.querySelectorAll('input[name="lists_28[]"]:checked');
     if (!email) {
+      ev.preventDefault();
       showError("Escribe tu correo electrónico.");
       form.EMAIL.focus();
       return;
     }
     if (!emailRe.test(email)) {
+      ev.preventDefault();
       showError("Revisa el correo: el formato no es válido.");
       form.EMAIL.focus();
       return;
     }
     if (!listas.length) {
+      ev.preventDefault();
       showError("Elige al menos un género.");
       return;
     }
     var boton = form.querySelector('button[type="submit"]');
+    if (boton && boton.disabled) { ev.preventDefault(); return; }
+    form.EMAIL.value = email;
     if (boton) boton.disabled = true;
-    var cuerpo = new URLSearchParams();
-    cuerpo.set("EMAIL", email);
-    listas.forEach(function (caja) { cuerpo.append("lists_28[]", caja.value); });
-    cuerpo.set("email_address_check", form.email_address_check.value || "");
-    cuerpo.set("locale", "es");
-    cuerpo.set("html_type", "simple");
-    fetch(form.action, {
-      method: "POST",
-      headers: { "Accept": "application/json" },
-      body: cuerpo
-    }).then(function (res) {
-      return res.json().then(function (data) {
-        return { ok: res.ok, data: data };
-      }).catch(function () {
-        return { ok: res.ok, data: null };
-      });
-    }).then(function (out) {
-      if (out.data && out.data.success) {
-        window.location.href = "/club-lectores/gracias/";
-        return;
-      }
-      var errores = out.data && out.data.errors ? out.data.errors : {};
-      if (errores.EMAIL) {
-        showError("Revisa el correo: el formato no es válido.");
-      } else if (errores["lists_28[]"]) {
-        showError("Elige al menos un género.");
-      } else {
-        showError("No hemos podido guardar la suscripción. Inténtalo de nuevo.");
-      }
-      if (boton) boton.disabled = false;
-    }).catch(function () {
-      showError("No hemos podido guardar la suscripción. Inténtalo de nuevo.");
-      if (boton) boton.disabled = false;
-    });
+  });
+  window.addEventListener("pageshow", function () {
+    var boton = form.querySelector('button[type="submit"]');
+    if (boton) boton.disabled = false;
   });
 })();
 </script>
